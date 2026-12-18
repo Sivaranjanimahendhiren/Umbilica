@@ -1,4 +1,10 @@
 {
-  "buildCommand": "echo 'Static site'",
-  "outputDirectory": "landing"
+  "buildCommand": "echo 'Static HTML'",
+  "installCommand": "echo 'No install'",
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/landing/$1"
+    }
+  ]
 }
