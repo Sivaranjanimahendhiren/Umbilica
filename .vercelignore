@@ -1,11 +1,18 @@
-# Ignore everything except landing folder
-*
-!landing/
-!vercel.json
-!.git/
-
-# Explicitly ignore ml_models
-ml_models/
-ml_models/**
+node_modules/
+.git
+.gitignore
+README.md
+*.md
+*.txt
 *.py
+*.json
 requirements.txt
+ml_models
+ml_models/
+Dockerfile
+docker-compose.yml
+.env
+.env.local
+.DS_Store
+.vscode
+.idea
