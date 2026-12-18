@@ -1,6 +1,5 @@
 {
   "buildCommand": "echo 'Static HTML'",
   "outputDirectory": "landing",
-  "installCommand": "echo 'No install needed'",
-  "framework": "static"
+  "installCommand": "echo 'No install needed'"
 }
