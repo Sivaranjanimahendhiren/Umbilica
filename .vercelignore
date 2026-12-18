@@ -1,6 +1,11 @@
 # Ignore everything except landing folder
 *
 !landing/
-!.git/
 !vercel.json
-!.vercelignore
+!.git/
+
+# Explicitly ignore ml_models
+ml_models/
+ml_models/**
+*.py
+requirements.txt
