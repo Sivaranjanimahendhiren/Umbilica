@@ -1,0 +1,219 @@
+═══════════════════════════════════════════════════════════════════════════
+                    UMBILICA CHATBOT - QUICK TEST
+═══════════════════════════════════════════════════════════════════════════
+
+🧪 FASTEST WAY TO TEST (5 MINUTES)
+
+1. Go to deployed app: https://umbilica-[id].vercel.app
+   OR Local: http://localhost:3003
+
+2. Click LOGIN
+
+3. Use Demo Account:
+   📧 Email: sarah@demo.com
+   🔐 Password: password123
+
+4. Find Chat Assistant (usually in dashboard/sidebar)
+
+5. Try these 10 questions (copy & paste):
+
+═══════════════════════════════════════════════════════════════════════════
+
+TEST QUESTION 1 (Greeting):
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Hello
+
+✅ EXPECT: Welcome message with list of topics I can help with
+⏱️ SPEED: Should appear in <2 seconds
+
+═══════════════════════════════════════════════════════════════════════════
+
+TEST QUESTION 2 (Symptoms):
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+I have morning sickness
+
+✅ EXPECT: 
+- "Morning sickness affects 80% of pregnant women"
+- When it starts (week 4-6)
+- Management tips (small meals, ginger, B6, rest)
+- When to call doctor (can't keep anything down)
+
+⏱️ SPEED: Should appear in <2 seconds
+
+═══════════════════════════════════════════════════════════════════════════
+
+TEST QUESTION 3 (Nutrition):
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+What should I eat during pregnancy?
+
+✅ EXPECT: 
+- Iron-rich foods (red meat, spinach, lentils)
+- Calcium sources (milk, cheese, yogurt)
+- Folic acid (green vegetables)
+- Foods to AVOID (raw fish, unpasteurized dairy, alcohol)
+
+⏱️ SPEED: Should appear in <2 seconds
+
+═══════════════════════════════════════════════════════════════════════════
+
+TEST QUESTION 4 (Weight):
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+How much weight should I gain?
+
+✅ EXPECT:
+- Chart by BMI (Underweight, Normal, Overweight, Obese)
+- Weight gain per trimester
+- Where weight goes (baby, placenta, amniotic fluid, fat, blood)
+
+⏱️ SPEED: Should appear in <2 seconds
+
+═══════════════════════════════════════════════════════════════════════════
+
+TEST QUESTION 5 (Exercise):
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Is it safe to exercise?
+
+✅ EXPECT:
+- YES, benefits listed
+- Safe exercises (walking, swimming, yoga, cycling)
+- Unsafe exercises (contact sports, high-impact, lying flat)
+- When to stop exercising (warning signs)
+
+⏱️ SPEED: Should appear in <2 seconds
+
+═══════════════════════════════════════════════════════════════════════════
+
+TEST QUESTION 6 (Health - GDM):
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+What is gestational diabetes?
+
+✅ EXPECT:
+- 2-10% of pregnancies affected
+- Screening at 24-28 weeks
+- Risk factors
+- Management (diet, exercise, monitoring)
+- Risks if untreated
+
+⏱️ SPEED: Should appear in <2 seconds
+
+═══════════════════════════════════════════════════════════════════════════
+
+TEST QUESTION 7 (Baby Development):
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+How does my baby develop?
+
+✅ EXPECT:
+- Week-by-week breakdown (all 3 trimesters)
+- Key milestones (heartbeat, anatomy scan, viability, full term)
+- Size comparisons (pea, plum, banana, watermelon)
+- Organ development timeline
+
+⏱️ SPEED: Should appear in <2 seconds
+
+═══════════════════════════════════════════════════════════════════════════
+
+TEST QUESTION 8 (Labor):
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+What are signs of labor?
+
+✅ EXPECT:
+- Braxton Hicks (practice contractions)
+- Lightening (baby drops)
+- Mucus plug (bloody show)
+- Nesting urge
+- True labor contractions
+- When to call doctor
+
+⏱️ SPEED: Should appear in <2 seconds
+
+═══════════════════════════════════════════════════════════════════════════
+
+TEST QUESTION 9 (Breastfeeding):
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+How do I breastfeed?
+
+✅ EXPECT:
+- Benefits for baby and mom
+- Positioning and latch
+- Frequency (8-12 times daily)
+- Common problems (engorgement, nipple pain, mastitis)
+- Solutions for each problem
+
+⏱️ SPEED: Should appear in <2 seconds
+
+═══════════════════════════════════════════════════════════════════════════
+
+TEST QUESTION 10 (Emergency):
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+When should I call my doctor?
+
+✅ EXPECT:
+- When to call doctor (10+ reasons listed)
+- When to go to ER (8+ emergency signs)
+- Urgent symptoms (bleeding, severe pain, vision changes)
+
+⏱️ SPEED: Should appear in <2 seconds
+
+═══════════════════════════════════════════════════════════════════════════
+
+🎯 SCORING
+
+If you get:
+
+✅ 10/10 responses = PERFECT! Chatbot is fully functional
+✅ 8-9/10 responses = EXCELLENT! Minor issues
+✅ 6-7/10 responses = GOOD! Some questions working
+✅ 4-5/10 responses = FAIR! Most features work
+✅ 1-3/10 responses = NEEDS WORK! Check implementation
+✅ 0/10 responses = NOT WORKING! Debug needed
+
+═══════════════════════════════════════════════════════════════════════════
+
+🔍 WHAT TO VERIFY
+
+For each response, check:
+
+□ Response appears within 1-2 seconds (not slow)
+□ Response is FORMATTED (bullet points, structure, emojis)
+□ Response is DETAILED (not just 1-2 lines)
+□ Response is RELEVANT (matches the question asked)
+□ Response is ACCURATE (correct medical information)
+
+═══════════════════════════════════════════════════════════════════════════
+
+📝 ADDITIONAL TEST VARIATIONS
+
+Can also try these variations to test keyword matching:
+
+"I'm tired" → Should trigger FATIGUE response
+"My baby is yellow" → Should trigger JAUNDICE response
+"I feel sad after delivery" → Should trigger POSTPARTUM DEPRESSION
+"My breasts hurt" → Should trigger BREASTFEEDING (nipple pain)
+"When is labor?" → Should trigger LABOR SIGNS
+"What about vaccines?" → Should trigger VACCINATION answer
+"My baby has a fever" → Should trigger INFANT FEVER response
+"I think I have GDM" → Should trigger GESTATIONAL DIABETES
+"High blood pressure" → Should trigger PREECLAMPSIA response
+"I'm exhausted" → Should trigger FATIGUE response
+
+═══════════════════════════════════════════════════════════════════════════
+
+✨ FULL TESTING DOCUMENTATION
+
+For complete testing with all 56 questions, see:
+📄 CHATBOT_TESTING_QUESTIONS.md
+
+═══════════════════════════════════════════════════════════════════════════
+
+🚀 DEPLOYMENT STATUS
+
+GitHub: https://github.com/Sivaranjanimahendhiren/Umbilica
+Branch: main
+Last Commit: Chatbot with 100+ Q&A pairs
+
+Vercel: Ready to deploy
+Using: https://vercel.com/new?repository-url=...
+
+═══════════════════════════════════════════════════════════════════════════
+
+Good luck testing! 🎉
