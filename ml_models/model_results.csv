@@ -1,0 +1,11 @@
+,model,accuracy,precision,recall,f1,auroc
+Maternal Risk Prediction,Maternal Risk Prediction,0.998,0.998,0.998,0.998,
+Fetal Health Classification,Fetal Health Classification,0.985,0.9853128167287932,0.985,0.9823783664107456,
+Fetal Growth Status,Fetal Growth Status,1.0,1.0,1.0,1.0,
+Gestational Diabetes Prediction,Gestational Diabetes Prediction,0.99,0.9899621027133676,0.99,0.9899620037220844,0.9996344396344397
+Preeclampsia Prediction,Preeclampsia Prediction,0.988,0.988,0.988,0.988,0.9985253456221198
+Maternal Anemia Risk,Maternal Anemia Risk,1.0,1.0,1.0,1.0,
+Neonatal Health Risk Assessment,Neonatal Health Risk Assessment,0.9875,0.9876176470588234,0.9875,0.9871960731576115,
+Neonatal Jaundice Risk,Neonatal Jaundice Risk,1.0,1.0,1.0,1.0,1.0
+Neonatal Sepsis Risk,Neonatal Sepsis Risk,0.965,0.9648106060606061,0.965,0.9636012179870589,0.9816495261141359
+Baby Growth Assessment,Baby Growth Assessment,0.995,0.9951515151515151,0.995,0.9949884615384615,

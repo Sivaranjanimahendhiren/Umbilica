@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register - Medical Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    * {
+      font-family: 'Roboto', sans-serif;
+    }
+    body {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 20px 0;
+    }
+    .signup-container {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .signup-card {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+      padding: 40px;
+    }
+    .signup-card h2 {
+      color: #333;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+    .signup-card p {
+      color: #666;
+      margin-bottom: 30px;
+      font-size: 0.95rem;
+    }
+    .form-group {
+      margin-bottom: 20px;
+    }
+    .form-control, .form-select {
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      padding: 10px 12px;
+      font-size: 0.95rem;
+    }
+    .form-control:focus, .form-select:focus {
+      border-color: #667eea;
+      box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+    }
+    .form-row-triple {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 15px;
+    }
+    @media (max-width: 600px) {
+      .form-row, .form-row-triple {
+        grid-template-columns: 1fr;
+      }
+    }
+    .btn-submit {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border: none;
+      color: white;
+      padding: 12px;
+      border-radius: 5px;
+      font-weight: 500;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 20px;
+      transition: transform 0.2s;
+    }
+    .btn-submit:hover {
+      transform: translateY(-2px);
+      color: white;
+    }
+    .login-link {
+      text-align: center;
+      margin-top: 20px;
+      color: #666;
+    }
+    .login-link a {
+      color: #667eea;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .location-method {
+      display: flex;
+      gap: 20px;
+      margin: 10px 0;
+    }
+    .location-method label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      margin-bottom: 0;
+    }
+    #locationInput {
+      display: none;
+      margin-top: 10px;
+    }
+    .error {
+      color: #dc3545;
+      font-size: 0.85rem;
+      margin-top: 5px;
+    }
+    .success {
+      color: #28a745;
+      font-size: 0.85rem;
+      margin-top: 5px;
+    }
+    .section-title {
+      background: #f8f9fa;
+      padding: 10px 0;
+      margin: 20px 0 15px 0;
+      border-left: 4px solid #667eea;
+      padding-left: 10px;
+      font-weight: 600;
+      color: #333;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="signup-container">
+    <div class="signup-card">
+      <h2>Create Your Account</h2>
+      <p>Join our medical portal to manage your healthcare</p>
+
+      <form id="signupForm">
+        <!-- Personal Information -->
+        <div class="section-title">Personal Information</div>
+        <div class="form-row">
+          <div class="form-group">
+            <input type="text" class="form-control" id="firstName" name="firstName" placeholder="First Name" required>
+            <div class="error" id="firstNameError"></div>
+          </div>
+          <div class="form-group">
+            <input type="text" class="form-control" id="lastName" name="lastName" placeholder="Last Name" required>
+            <div class="error" id="lastNameError"></div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <input type="number" class="form-control" id="age" name="age" placeholder="Age" required>
+            <div class="error" id="ageError"></div>
+          </div>
+          <div class="form-group">
+            <select class="form-select" id="bloodGroup" name="bloodGroup" required>
+              <option value="">Select Blood Group</option>
+              <option value="O+">O+</option>
+              <option value="O-">O-</option>
+              <option value="A+">A+</option>
+              <option value="A-">A-</option>
+              <option value="B+">B+</option>
+              <option value="B-">B-</option>
+              <option value="AB+">AB+</option>
+              <option value="AB-">AB-</option>
+            </select>
+            <div class="error" id="bloodGroupError"></div>
+          </div>
+        </div>
+
+        <!-- Physical Measurements -->
+        <div class="section-title">Physical Measurements</div>
+        <div class="form-row">
+          <div class="form-group">
+            <input type="text" class="form-control" id="height" name="height" placeholder="Height (e.g., 5'10&quot; or 178cm)" required>
+            <div class="error" id="heightError"></div>
+          </div>
+          <div class="form-group">
+            <input type="text" class="form-control" id="weight" name="weight" placeholder="Weight (e.g., 70kg or 154lbs)" required>
+            <div class="error" id="weightError"></div>
+          </div>
+        </div>
+
+        <!-- Medical Information -->
+        <div class="section-title">Medical Information</div>
+        <div class="form-group">
+          <label>Location Method:</label>
+          <div class="location-method">
+            <label>
+              <input type="radio" name="locationMethod" value="autocapture" required>
+              Auto Capture
+            </label>
+            <label>
+              <input type="radio" name="locationMethod" value="manual" required>
+              Manual Entry
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <input type="text" class="form-control" id="location" name="location" placeholder="Your Location/City" required>
+          <div class="error" id="locationError"></div>
+        </div>
+
+        <div class="form-group">
+          <input type="text" class="form-control" id="hospitalName" name="hospitalName" placeholder="Hospital/Treatment Name">
+          <div class="error" id="hospitalNameError"></div>
+        </div>
+
+        <div class="form-group">
+          <input type="number" class="form-control" id="weeksOfPregnancy" name="weeksOfPregnancy" placeholder="Weeks of Pregnancy (if applicable)">
+          <div class="error" id="weeksOfPregnancyError"></div>
+        </div>
+
+        <!-- Contact Information -->
+        <div class="section-title">Contact Information</div>
+        <div class="form-group">
+          <input type="email" class="form-control" id="email" name="email" placeholder="Email Address" required>
+          <div class="error" id="emailError"></div>
+        </div>
+
+        <div class="form-group">
+          <input type="tel" class="form-control" id="phone" name="phone" placeholder="Mobile Number" required>
+          <div class="error" id="phoneError"></div>
+        </div>
+
+        <!-- Credentials -->
+        <div class="section-title">Set Your Password</div>
+        <div class="form-group">
+          <input type="password" class="form-control" id="password" name="password" placeholder="Password" required>
+          <div class="error" id="passwordError"></div>
+        </div>
+
+        <div class="form-group">
+          <input type="password" class="form-control" id="confirmPassword" name="confirmPassword" placeholder="Confirm Password" required>
+          <div class="error" id="confirmPasswordError"></div>
+        </div>
+
+        <button type="submit" class="btn-submit">Create Account</button>
+        <div id="successMessage" class="success" style="display:none; text-align: center;"></div>
+      </form>
+
+      <div class="login-link">
+        Already have an account? <a href="login.html">Sign In</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('signupForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      // Clear all errors
+      document.querySelectorAll('.error').forEach(el => el.textContent = '');
+
+      // Get form data
+      const formData = new FormData(document.getElementById('signupForm'));
+      const data = Object.fromEntries(formData);
+
+      // Validation
+      let isValid = true;
+
+      if (data.firstName.trim().length < 2) {
+        document.getElementById('firstNameError').textContent = 'First name must be at least 2 characters';
+        isValid = false;
+      }
+      if (data.lastName.trim().length < 2) {
+        document.getElementById('lastNameError').textContent = 'Last name must be at least 2 characters';
+        isValid = false;
+      }
+      if (data.age < 1 || data.age > 150) {
+        document.getElementById('ageError').textContent = 'Please enter a valid age';
+        isValid = false;
+      }
+      if (data.password.length < 6) {
+        document.getElementById('passwordError').textContent = 'Password must be at least 6 characters';
+        isValid = false;
+      }
+      if (data.password !== data.confirmPassword) {
+        document.getElementById('confirmPasswordError').textContent = 'Passwords do not match';
+        isValid = false;
+      }
+
+      if (!isValid) return;
+
+      try {
+        const response = await fetch('/api/signup', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+          document.getElementById('successMessage').textContent = 'Registration successful! Redirecting to login...';
+          document.getElementById('successMessage').style.display = 'block';
+          setTimeout(() => window.location.href = 'login.html', 2000);
+        } else {
+          alert('Error: ' + result.message);
+        }
+      } catch (error) {
+        alert('Registration failed: ' + error.message);
+      }
+    });
+
+    // Location method change
+    document.querySelectorAll('input[name="locationMethod"]').forEach(radio => {
+      radio.addEventListener('change', function() {
+        if (this.value === 'autocapture') {
+          // Here you could add geolocation code
+          if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(position => {
+              document.getElementById('location').value = `Lat: ${position.coords.latitude}, Long: ${position.coords.longitude}`;
+            });
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>

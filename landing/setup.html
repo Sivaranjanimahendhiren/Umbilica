@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Initialize UMBILICA Database</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background: linear-gradient(135deg, #ff6b9d 0%, #ff8fb3 100%);
+    }
+    .box {
+      background: white;
+      padding: 40px;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+      max-width: 500px;
+    }
+    h1 {
+      color: #ff6b9d;
+      margin-bottom: 10px;
+    }
+    p {
+      color: #666;
+      margin: 10px 0;
+      font-size: 14px;
+    }
+    button {
+      background: linear-gradient(135deg, #ff6b9d 0%, #ff8fb3 100%);
+      color: white;
+      border: none;
+      padding: 15px 40px;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 20px;
+      font-weight: 600;
+    }
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(255, 107, 157, 0.3);
+    }
+    .success {
+      color: green;
+      font-weight: bold;
+    }
+    .credentials {
+      background: #ffe8f0;
+      padding: 15px;
+      border-radius: 8px;
+      margin: 20px 0;
+      border-left: 4px solid #ff6b9d;
+    }
+    .credentials p {
+      margin: 5px 0;
+      font-weight: 600;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>🚀 UMBILICA Setup</h1>
+    <p>Initialize Sarah's demo account</p>
+    
+    <div class="credentials" id="status">
+      <p>Click below to setup the demo account</p>
+    </div>
+
+    <button onclick="setupAndGo()">✅ Setup & Go to Login</button>
+    <button onclick="checkDatabase()" style="background: #666; margin-top: 10px;">📊 Check Database</button>
+  </div>
+
+  <script>
+    function setupAndGo() {
+      // Create demo user
+      const demoUser = {
+        firstname: 'Sarah',
+        lastname: 'Johnson',
+        email: 'sarah@demo.com',
+        phone: '+91 9876543210',
+        password: 'password123',
+        age: '28',
+        dob: '1996-05-15',
+        gender: 'Female',
+        height: '165',
+        weight: '62',
+        bloodgrp: 'O+',
+        location: 'Mumbai',
+        hospital: 'Apollo Hospitals',
+        signupTime: new Date().toISOString()
+      };
+
+      // Clear and set
+      localStorage.clear();
+      let users = [demoUser];
+      localStorage.setItem('umbilica_users', JSON.stringify(users));
+
+      document.getElementById('status').innerHTML = `
+        <p class="success">✅ Setup Complete!</p>
+        <p>Email: sarah@demo.com</p>
+        <p>Password: password123</p>
+      `;
+
+      setTimeout(() => {
+        window.location.href = 'index.html';
+      }, 1500);
+    }
+
+    function checkDatabase() {
+      const users = JSON.parse(localStorage.getItem('umbilica_users')) || [];
+      let html = '<p><strong>Database Contents:</strong></p>';
+      
+      if (users.length === 0) {
+        html += '<p style="color: red;">❌ No users found</p>';
+      } else {
+        users.forEach((user, i) => {
+          html += `<p style="text-align: left; color: #333; font-size: 12px; margin: 5px 0;">
+            <strong>${i + 1}. ${user.email}</strong><br/>
+            Pass: ${user.password}<br/>
+            Name: ${user.firstname} ${user.lastname}
+          </p>`;
+        });
+      }
+      
+      document.getElementById('status').innerHTML = html;
+    }
+
+    // Auto-setup on load
+    window.addEventListener('load', function() {
+      setupAndGo();
+    });
+  </script>
+</body>
+</html>

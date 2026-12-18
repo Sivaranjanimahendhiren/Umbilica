@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Test Login - UMBILICA</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 900px;
+      margin: 50px auto;
+      padding: 20px;
+      background: #f5f5f5;
+    }
+    .box {
+      background: white;
+      padding: 20px;
+      margin: 20px 0;
+      border-radius: 8px;
+      border-left: 4px solid #ff6b9d;
+    }
+    button {
+      background: #ff6b9d;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 14px;
+      margin: 5px;
+    }
+    button:hover { background: #ff5588; }
+    input {
+      padding: 8px;
+      margin: 5px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-size: 14px;
+      width: 200px;
+    }
+    .success { color: green; font-weight: bold; }
+    .error { color: red; font-weight: bold; }
+    pre {
+      background: #f0f0f0;
+      padding: 10px;
+      border-radius: 4px;
+      overflow-x: auto;
+    }
+  </style>
+</head>
+<body>
+  <h1>🔐 UMBILICA Login Test</h1>
+  
+  <div class="box">
+    <h2>1️⃣ Initialize Demo Account</h2>
+    <button onclick="initAndCheckDemo()">Create/Check Demo Account</button>
+    <div id="demoStatus"></div>
+  </div>
+
+  <div class="box">
+    <h2>2️⃣ View All Stored Users</h2>
+    <button onclick="viewAllUsers()">Show Database</button>
+    <pre id="usersList"></pre>
+  </div>
+
+  <div class="box">
+    <h2>3️⃣ Test Login</h2>
+    <input type="email" id="testEmail" placeholder="Email" value="sarah@demo.com">
+    <input type="password" id="testPassword" placeholder="Password" value="password123">
+    <button onclick="testLogin()">Test Login</button>
+    <div id="loginResult"></div>
+  </div>
+
+  <div class="box">
+    <h2>4️⃣ Manual Database Reset</h2>
+    <button onclick="clearDatabase()">🗑️ Clear All Data</button>
+    <button onclick="location.reload()">🔄 Reload Page</button>
+  </div>
+
+  <script>
+    // Initialize demo account
+    function initAndCheckDemo() {
+      const demoUser = {
+        firstname: 'Sarah',
+        lastname: 'Johnson',
+        email: 'sarah@demo.com',
+        phone: '+91 9876543210',
+        password: 'password123',
+        age: '28',
+        dob: '1996-05-15',
+        gender: 'Female',
+        height: '165',
+        weight: '62',
+        bloodgrp: 'O+',
+        location: 'Mumbai',
+        hospital: 'Apollo Hospitals',
+        signupTime: new Date().toISOString()
+      };
+
+      let users = JSON.parse(localStorage.getItem('umbilica_users')) || [];
+      
+      // Always update/reset demo account
+      users = users.filter(u => u.email !== 'sarah@demo.com');
+      users.push(demoUser);
+      
+      localStorage.setItem('umbilica_users', JSON.stringify(users));
+      
+      document.getElementById('demoStatus').innerHTML = 
+        '<p class="success">✅ Demo Account Created Successfully!</p>' +
+        '<p><strong>Email:</strong> sarah@demo.com</p>' +
+        '<p><strong>Password:</strong> password123</p>';
+    }
+
+    // View all users
+    function viewAllUsers() {
+      const users = JSON.parse(localStorage.getItem('umbilica_users')) || [];
+      document.getElementById('usersList').textContent = JSON.stringify(users, null, 2);
+    }
+
+    // Test login
+    function testLogin() {
+      const email = document.getElementById('testEmail').value.trim();
+      const password = document.getElementById('testPassword').value.trim();
+      
+      const users = JSON.parse(localStorage.getItem('umbilica_users')) || [];
+      
+      console.log('Attempting login with:', { email, password });
+      console.log('Available users:', users);
+      
+      const user = users.find(u => u.email === email && u.password === password);
+      
+      let resultHtml = '';
+      if (user) {
+        localStorage.setItem('umbilica_currentUser', JSON.stringify(user));
+        resultHtml = `<p class="success">✅ LOGIN SUCCESSFUL!</p>
+                      <p><strong>User:</strong> ${user.firstname} ${user.lastname}</p>
+                      <p><strong>Email:</strong> ${user.email}</p>
+                      <p style="margin-top: 10px;"><button onclick="goToDashboard()">→ Go to Dashboard</button></p>`;
+      } else {
+        resultHtml = `<p class="error">❌ LOGIN FAILED!</p>
+                      <p><strong>Email:</strong> ${email}</p>
+                      <p><strong>Password:</strong> ${password}</p>
+                      <p style="color: #666;">Available users: ${users.length}</p>`;
+      }
+      
+      document.getElementById('loginResult').innerHTML = resultHtml;
+    }
+
+    // Clear database
+    function clearDatabase() {
+      if (confirm('Are you sure? This will delete all user data!')) {
+        localStorage.removeItem('umbilica_users');
+        localStorage.removeItem('umbilica_currentUser');
+        document.getElementById('usersList').textContent = '';
+        document.getElementById('demoStatus').innerHTML = '<p class="error">✓ Database cleared</p>';
+      }
+    }
+
+    // Go to dashboard
+    function goToDashboard() {
+      window.location.href = 'complete-app.html';
+    }
+
+    // Auto-initialize on load
+    window.addEventListener('load', function() {
+      initAndCheckDemo();
+      viewAllUsers();
+    });
+  </script>
+</body>
+</html>

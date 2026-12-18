@@ -1,0 +1,52 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+  <title>Initialize Demo Account</title>
+</head>
+<body>
+  <h2>Initializing Sarah Demo Account...</h2>
+  <script>
+    // Demo account data
+    const demoUser = {
+      firstname: 'Sarah',
+      lastname: 'Johnson',
+      email: 'sarah@demo.com',
+      phone: '+91 9876543210',
+      password: 'password123',
+      age: '28',
+      dob: '1996-05-15',
+      gender: 'Female',
+      height: '165',
+      weight: '62',
+      bloodgrp: 'O+',
+      location: 'Mumbai',
+      hospital: 'Apollo Hospitals',
+      signupTime: new Date().toISOString()
+    };
+    
+    // Store in localStorage
+    let users = JSON.parse(localStorage.getItem('umbilica_users')) || [];
+    
+    // Check if already exists
+    const exists = users.some(u => u.email === 'sarah@demo.com');
+    
+    if (!exists) {
+      users.push(demoUser);
+      localStorage.setItem('umbilica_users', JSON.stringify(users));
+      document.write('<p style="color: green; font-size: 18px;"><strong>✓ Sarah account created!</strong></p>');
+    } else {
+      document.write('<p style="color: blue; font-size: 18px;"><strong>✓ Sarah account already exists!</strong></p>');
+    }
+    
+    // Show credentials
+    document.write('<hr>');
+    document.write('<h3>Login Credentials:</h3>');
+    document.write('<p><strong>Email:</strong> sarah@demo.com</p>');
+    document.write('<p><strong>Password:</strong> password123</p>');
+    document.write('<hr>');
+    document.write('<h3>Account Details:</h3>');
+    document.write('<pre>' + JSON.stringify(demoUser, null, 2) + '</pre>');
+    document.write('<p><a href="index.html">← Back to UMBILICA</a></p>');
+  </script>
+</body>
+</html>

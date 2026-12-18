@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UMBILICA - Complete Platform</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-pink: #ff6b9d;
+            --light-pink: #ffc0d9;
+            --lighter-pink: #ffe8f0;
+            --white: #ffffff;
+            --text-dark: #333333;
+            --text-light: #666666;
+            --border-color: #e0e0e0;
+            --light-gray: #ecf0f1;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8f9fa;
+            color: var(--text-dark);
+        }
+
+        /* ============ NAVBAR ============ */
+        .top-navbar {
+            background: linear-gradient(135deg, var(--primary-pink) 0%, #ff8fb3 100%);
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 25px;
+            box-shadow: 0 4px 15px rgba(255, 107, 157, 0.2);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            color: white;
+        }
+
+        .navbar-left { display: flex; align-items: center; gap: 20px; }
+        .hamburger-btn { background: none; border: none; font-size: 24px; color: white; cursor: pointer; transition: 0.3s; }
+        .hamburger-btn:hover { transform: scale(1.1); }
+        .navbar-logo { font-size: 22px; font-weight: 700; color: white; display: flex; align-items: center; gap: 8px; }
+        .navbar-center { flex: 1; text-align: center; font-size: 18px; font-weight: 600; }
+        .navbar-right { display: flex; align-items: center; gap: 20px; }
+        .profile-section { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+        .profile-avatar { width: 45px; height: 45px; border-radius: 50%; background: rgba(255,255,255,0.3); display: flex; align-items: center; justify-content: center; border: 2px solid white; }
+        .profile-avatar i { font-size: 24px; color: white; }
+
+        /* ============ SIDEBAR ============ */
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 70px;
+            width: 280px;
+            height: calc(100vh - 70px);
+            background: white;
+            box-shadow: 2px 0 15px rgba(0, 0, 0, 0.08);
+            overflow-y: auto;
+            transition: transform 0.3s ease;
+            z-index: 999;
+        }
+
+        .sidebar.hidden { transform: translateX(-100%); }
+
+        .sidebar-header {
+            padding: 20px;
+            border-bottom: 2px solid var(--lighter-pink);
+            margin-bottom: 15px;
+        }
+
+        .sidebar-header h3 {
+            color: var(--primary-pink);
+            font-size: 16px;
+            font-weight: 700;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sidebar-section {
+            margin-bottom: 25px;
+            padding: 0 15px;
+        }
+
+        .sidebar-section-title {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 0 10px;
+            margin-bottom: 10px;
+        }
+
+        .sidebar-menu { list-style: none; }
+        .sidebar-menu li { margin-bottom: 8px; }
+
+        .sidebar-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 15px;
+            color: var(--text-dark);
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .sidebar-link:hover {
+            background: var(--lighter-pink);
+            color: var(--primary-pink);
+            padding-left: 20px;
+        }
+
+        .sidebar-link.active {
+            background: linear-gradient(135deg, var(--lighter-pink) 0%, #ffd4e5 100%);
+            color: var(--primary-pink);
+            font-weight: 600;
+            border-left: 4px solid var(--primary-pink);
+            padding-left: 11px;
+        }
+
+        .sidebar-link i {
+            width: 20px;
+            font-size: 16px;
+            text-align: center;
+        }
+
+        .sidebar-overlay {
+            position: fixed;
+            top: 70px;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            z-index: 998;
+        }
+
+        .sidebar-overlay.active { display: block; }
+
+        /* ============ MAIN CONTENT ============ */
+        .main-content {
+            margin-top: 70px;
+            margin-left: 280px;
+            padding: 30px;
+            transition: margin-left 0.3s ease;
+            min-height: calc(100vh - 70px);
+        }
+
+        .main-content.sidebar-closed { margin-left: 0; }
+
+        .page-header {
+            margin-bottom: 30px;
+        }
+
+        .page-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+        }
+
+        .page-subtitle {
+            font-size: 14px;
+            color: var(--text-light);
+        }
+
+        /* ============ DASHBOARD GRID ============ */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .widget-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border: 1px solid var(--border-color);
+        }
+
+        .widget-card:hover {
+            box-shadow: 0 10px 30px rgba(255, 107, 157, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .widget-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .widget-title {
+            font-size: 16px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .widget-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .widget-icon.pink { background: var(--lighter-pink); color: var(--primary-pink); }
+        .widget-icon.blue { background: #e3f2fd; color: #2196f3; }
+        .widget-icon.green { background: #e8f5e9; color: #4caf50; }
+
+        .widget-content {
+            margin-bottom: 20px;
+        }
+
+        .health-metric {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .health-metric:last-child { border-bottom: none; }
+
+        .metric-label {
+            font-size: 13px;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        .metric-value {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .metric-unit {
+            font-size: 12px;
+            color: var(--text-light);
+            font-weight: 400;
+        }
+
+        .health-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            background: var(--lighter-pink);
+            border-radius: 8px;
+            font-size: 12px;
+            color: var(--primary-pink);
+            font-weight: 600;
+            margin-top: 15px;
+        }
+
+        .health-status.good { background: #e8f5e9; color: #2e7d32; }
+        .health-status.warning { background: #fff3e0; color: #e65100; }
+        .health-status.danger { background: #ffebee; color: #c62828; }
+
+        .widget-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, var(--primary-pink) 0%, #ff8fb3 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .widget-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 107, 157, 0.3);
+        }
+
+        /* ============ FORM STYLES ============ */
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 13px;
+        }
+
+        .form-group input,
+        .form-group select {
+            padding: 10px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 13px;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-pink);
+            box-shadow: 0 0 0 3px rgba(255, 107, 157, 0.1);
+        }
+
+        /* ============ RESPONSIVE ============ */
+        @media (max-width: 768px) {
+            .navbar-center { display: none; }
+            .main-content { margin-left: 0; padding: 20px; }
+            .sidebar { transform: translateX(-100%); }
+            .sidebar.active { transform: translateX(0); }
+            .dashboard-grid { grid-template-columns: 1fr; }
+            .page-title { font-size: 24px; }
+        }
+
+        /* ============ SCROLLBAR ============ */
+        .sidebar::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .sidebar::-webkit-scrollbar-track {
+            background: var(--light-gray);
+        }
+
+        .sidebar::-webkit-scrollbar-thumb {
+            background: var(--primary-pink);
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="top-navbar">
+        <div class="navbar-left">
+            <button class="hamburger-btn" id="hamburgerBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="navbar-logo">
+                <i class="fas fa-heart"></i>
+                <span>UMBILICA</span>
+            </div>
+        </div>
+        <div class="navbar-center">Dashboard</div>
+        <div class="navbar-right">
+            <div class="profile-section">
+                <div class="profile-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div>
+                    <div style="font-size: 14px; font-weight: 600; color: white;">Sarah</div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sidebar -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h3><i class="fas fa-home"></i> UMBILICA</h3>
+        </div>
+
+        <!-- Overview -->
+        <div class="sidebar-section">
+            <div class="sidebar-section-title">Overview</div>
+            <ul class="sidebar-menu">
+                <li><a class="sidebar-link active" href="#dashboard"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+                <li><a class="sidebar-link" href="#profile"><i class="fas fa-user"></i> My Profile</a></li>
+                <li><a class="sidebar-link" href="#ai-insights"><i class="fas fa-brain"></i> AI Insights</a></li>
+            </ul>
+        </div>
+
+        <!-- Maternal Care -->
+        <div class="sidebar-section">
+            <div class="sidebar-section-title">Maternal Care</div>
+            <ul class="sidebar-menu">
+                <li><a class="sidebar-link" href="#pregnancy-tracker"><i class="fas fa-baby"></i> Pregnancy Tracker</a></li>
+                <li><a class="sidebar-link" href="#fetal-development"><i class="fas fa-heart"></i> Fetal Development</a></li>
+                <li><a class="sidebar-link" href="#maternal-health"><i class="fas fa-stethoscope"></i> Maternal Health</a></li>
+                <li><a class="sidebar-link" href="#symptoms-tracker"><i class="fas fa-thermometer-half"></i> Symptoms Tracker</a></li>
+                <li><a class="sidebar-link" href="#nutrition"><i class="fas fa-apple-alt"></i> Nutrition & Diet</a></li>
+                <li><a class="sidebar-link" href="#postpartum"><i class="fas fa-heart-pulse"></i> Postpartum Recovery</a></li>
+                <li><a class="sidebar-link" href="#mental-wellness"><i class="fas fa-brain"></i> Mental Wellness</a></li>
+            </ul>
+        </div>
+
+        <!-- Baby Care -->
+        <div class="sidebar-section">
+            <div class="sidebar-section-title">Baby Care</div>
+            <ul class="sidebar-menu">
+                <li><a class="sidebar-link" href="#baby-growth"><i class="fas fa-ruler"></i> Baby Growth</a></li>
+                <li><a class="sidebar-link" href="#neonatal-health"><i class="fas fa-heartbeat"></i> Neonatal Health</a></li>
+                <li><a class="sidebar-link" href="#vaccination"><i class="fas fa-syringe"></i> Vaccination</a></li>
+            </ul>
+        </div>
+
+        <!-- Health Management -->
+        <div class="sidebar-section">
+            <div class="sidebar-section-title">Health Management</div>
+            <ul class="sidebar-menu">
+                <li><a class="sidebar-link" href="#appointments"><i class="fas fa-calendar"></i> Appointments</a></li>
+                <li><a class="sidebar-link" href="#settings"><i class="fas fa-cog"></i> Settings</a></li>
+            </ul>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+        <div id="pageContainer">
+            <!-- Page content will load here -->
+        </div>
+    </main>
+
+    <!-- Scripts -->
+    <script src="config.js"></script>
+    <script src="core-system.js"></script>
+    <script src="pages-nav.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@google/generative-ai"></script>
+    <script>
+        // ============ SIDEBAR NAVIGATION ============
+        const hamburgerBtn = document.getElementById('hamburgerBtn');
+        const sidebar = document.getElementById('sidebar');
+        const sidebarOverlay = document.getElementById('sidebarOverlay');
+        const mainContent = document.getElementById('mainContent');
+
+        hamburgerBtn.addEventListener('click', () => {
+            sidebar.classList.toggle('hidden');
+            sidebarOverlay.classList.toggle('active');
+            if (window.innerWidth <= 768) {
+                sidebar.classList.toggle('active');
+            } else {
+                mainContent.classList.toggle('sidebar-closed');
+            }
+        });
+
+        sidebarOverlay.addEventListener('click', () => {
+            sidebar.classList.remove('active');
+            sidebarOverlay.classList.remove('active');
+        });
+
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 768) {
+                sidebar.classList.remove('active');
+                sidebarOverlay.classList.remove('active');
+                mainContent.classList.remove('sidebar-closed');
+            }
+        });
+
+        // ============ PAGE ROUTING ============
+        class AppRouter {
+            constructor() {
+                this.container = document.getElementById('pageContainer');
+                this.currentPage = 'dashboard';
+                this.initializeRouter();
+            }
+
+            initializeRouter() {
+                window.addEventListener('hashchange', () => this.handleNavigation());
+                this.handleNavigation();
+            }
+
+            handleNavigation() {
+                const hash = window.location.hash.slice(1) || 'dashboard';
+                this.navigateTo(hash);
+            }
+
+            navigateTo(page) {
+                this.currentPage = page;
+                
+                // Update sidebar active link
+                document.querySelectorAll('.sidebar-link').forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === '#' + page) {
+                        link.classList.add('active');
+                    }
+                });
+
+                // Load page content
+                renderPage(page, this.container);
+
+                // Update navbar title
+                const pageNames = {
+                    'dashboard': 'Dashboard',
+                    'pregnancy-tracker': 'Pregnancy Tracker',
+                    'fetal-development': 'Fetal Development',
+                    'maternal-health': 'Maternal Health',
+                    'symptoms-tracker': 'Symptoms Tracker',
+                    'nutrition': 'Nutrition & Diet',
+                    'baby-growth': 'Baby Growth',
+                    'vaccination': 'Vaccination',
+                    'neonatal-health': 'Neonatal Health',
+                    'ai-insights': 'AI Insights',
+                    'profile': 'My Profile'
+                };
+
+                document.querySelector('.navbar-center').textContent = pageNames[page] || 'Dashboard';
+
+                // Close sidebar on mobile
+                if (window.innerWidth <= 768) {
+                    sidebar.classList.remove('active');
+                    sidebarOverlay.classList.remove('active');
+                }
+
+                // Scroll to top
+                window.scrollTo(0, 0);
+            }
+        }
+
+        // Initialize router
+        const router = new AppRouter();
+
+        // ============ UPDATE PROFILE ============
+        function updateProfile() {
+            const user = UmbilicaApp.db.getCurrentUser();
+            if (user) {
+                document.querySelector('[style*="font-weight: 600"]').textContent = user.name || 'Sarah';
+            }
+        }
+
+        // ============ INITIALIZE ============
+        document.addEventListener('DOMContentLoaded', () => {
+            updateProfile();
+            console.log('✅ UMBILICA App Loaded');
+        });
+    </script>
+</body>
+</html>

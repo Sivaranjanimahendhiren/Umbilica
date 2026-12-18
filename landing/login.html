@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Medical Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    * {
+      font-family: 'Roboto', sans-serif;
+    }
+    body {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .login-container {
+      max-width: 400px;
+      width: 100%;
+    }
+    .login-card {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+      padding: 40px;
+    }
+    .login-card h2 {
+      color: #333;
+      margin-bottom: 10px;
+      font-weight: 600;
+      text-align: center;
+    }
+    .login-card p {
+      color: #666;
+      margin-bottom: 30px;
+      font-size: 0.95rem;
+      text-align: center;
+    }
+    .form-group {
+      margin-bottom: 20px;
+    }
+    .form-control {
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      padding: 12px;
+      font-size: 0.95rem;
+    }
+    .form-control:focus {
+      border-color: #667eea;
+      box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+    }
+    .btn-submit {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border: none;
+      color: white;
+      padding: 12px;
+      border-radius: 5px;
+      font-weight: 500;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 20px;
+      transition: transform 0.2s;
+    }
+    .btn-submit:hover {
+      transform: translateY(-2px);
+      color: white;
+    }
+    .signup-link {
+      text-align: center;
+      margin-top: 20px;
+      color: #666;
+    }
+    .signup-link a {
+      color: #667eea;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .error {
+      color: #dc3545;
+      font-size: 0.85rem;
+      margin-top: 5px;
+    }
+    .success {
+      color: #28a745;
+      font-size: 0.85rem;
+      margin-top: 5px;
+    }
+    .forgot-password {
+      text-align: right;
+      margin-bottom: 20px;
+    }
+    .forgot-password a {
+      color: #667eea;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+    .logo-section {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    .logo-section i {
+      font-size: 3rem;
+      color: #667eea;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <div class="login-card">
+      <div class="logo-section">
+        <h3 style="color: #667eea; margin-bottom: 10px;">🏥 Medical Portal</h3>
+      </div>
+      
+      <h2>Welcome Back</h2>
+      <p>Sign in to your account to continue</p>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <input type="text" class="form-control" id="emailOrPhone" name="emailOrPhone" placeholder="Email or Mobile Number" required>
+          <div class="error" id="emailOrPhoneError"></div>
+        </div>
+
+        <div class="form-group">
+          <input type="password" class="form-control" id="password" name="password" placeholder="Password" required>
+          <div class="error" id="passwordError"></div>
+        </div>
+
+        <div class="forgot-password">
+          <a href="#!">Forgot password?</a>
+        </div>
+
+        <button type="submit" class="btn-submit">Sign In</button>
+        <div id="successMessage" class="success" style="display:none; text-align: center;"></div>
+        <div id="errorMessage" class="error" style="display:none; text-align: center;"></div>
+      </form>
+
+      <div class="signup-link">
+        Don't have an account? <a href="signup.html">Sign Up</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      // Clear messages
+      document.getElementById('successMessage').style.display = 'none';
+      document.getElementById('errorMessage').style.display = 'none';
+      document.querySelectorAll('.error').forEach(el => el.textContent = '');
+
+      const emailOrPhone = document.getElementById('emailOrPhone').value.trim();
+      const password = document.getElementById('password').value;
+
+      if (!emailOrPhone || !password) {
+        document.getElementById('errorMessage').textContent = 'Please fill in all fields';
+        document.getElementById('errorMessage').style.display = 'block';
+        return;
+      }
+
+      try {
+        const response = await fetch('/api/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ emailOrPhone, password })
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+          // Store user info in localStorage
+          localStorage.setItem('userId', result.userId);
+          localStorage.setItem('userEmail', result.email);
+          
+          document.getElementById('successMessage').textContent = 'Login successful! Redirecting to dashboard...';
+          document.getElementById('successMessage').style.display = 'block';
+          
+          console.log('Login successful, userId:', result.userId);
+          console.log('Redirecting to dashboard in 3 seconds...');
+          
+          // Redirect to main dashboard with longer delay
+          setTimeout(() => {
+            console.log('Redirecting now...');
+            window.location.href = 'http://localhost:3000/dashboard.html';
+          }, 3000);
+        } else {
+          document.getElementById('errorMessage').textContent = result.message || 'Invalid credentials';
+          document.getElementById('errorMessage').style.display = 'block';
+        }
+      } catch (error) {
+        document.getElementById('errorMessage').textContent = 'Login failed: ' + error.message;
+        document.getElementById('errorMessage').style.display = 'block';
+      }
+    });
+  </script>
+</body>
+</html>

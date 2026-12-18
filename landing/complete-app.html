@@ -1,0 +1,2854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UMBILICA - Maternal & Neonatal Healthcare</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-pink: #ff6b9d;
+            --light-pink: #ffc0d9;
+            --lighter-pink: #ffe8f0;
+            --white: #ffffff;
+            --text-dark: #333333;
+            --text-light: #666666;
+            --border-color: #e0e0e0;
+            --light-gray: #ecf0f1;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8f9fa;
+            color: var(--text-dark);
+        }
+
+        /* ============ NAVBAR ============ */
+        .top-navbar {
+            background: linear-gradient(135deg, var(--primary-pink) 0%, #ff8fb3 100%);
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 25px;
+            box-shadow: 0 4px 15px rgba(255, 107, 157, 0.2);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            color: white;
+        }
+
+        .navbar-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .hamburger-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: white;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            padding: 8px;
+        }
+
+        .hamburger-btn:hover { transform: scale(1.1); }
+
+        .navbar-logo {
+            font-size: 22px;
+            font-weight: 700;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .navbar-logo-img {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 3px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .navbar-logo-img img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: contain;
+        }
+
+        .navbar-center {
+            flex: 1;
+            text-align: center;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .navbar-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .search-box {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 8px 15px;
+            border-radius: 20px;
+            color: white;
+            width: 150px;
+            font-size: 13px;
+            transition: all 0.3s ease;
+        }
+
+        .search-box::placeholder { color: rgba(255, 255, 255, 0.7); }
+        .search-box:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.3);
+            border-color: rgba(255, 255, 255, 0.5);
+            width: 200px;
+        }
+
+        .notification-icon {
+            position: relative;
+            cursor: pointer;
+            font-size: 20px;
+            color: white;
+            transition: transform 0.3s ease;
+        }
+
+        .notification-icon:hover { transform: scale(1.1); }
+
+        .notification-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #ff4757;
+            color: white;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .profile-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .profile-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid white;
+            overflow: hidden;
+        }
+
+        .profile-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .profile-avatar i {
+            font-size: 24px;
+            color: white;
+        }
+
+        .profile-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .profile-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: white;
+        }
+
+        .profile-role {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .profile-dropdown {
+            position: absolute;
+            top: 65px;
+            right: 0;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            min-width: 250px;
+            padding: 0;
+            display: none;
+            z-index: 999;
+            overflow: hidden;
+        }
+
+        .profile-dropdown.active {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .profile-dropdown-header {
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .profile-dropdown-header .profile-avatar {
+            width: 50px;
+            height: 50px;
+        }
+
+        .dropdown-item {
+            padding: 12px 20px;
+            color: var(--text-dark);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            background: none;
+            width: 100%;
+        }
+
+        .dropdown-item:hover {
+            background: var(--lighter-pink);
+            color: var(--primary-pink);
+            padding-left: 25px;
+        }
+
+        .dropdown-item i {
+            width: 20px;
+            font-size: 16px;
+        }
+
+        .dropdown-divider {
+            height: 1px;
+            background: var(--border-color);
+            margin: 8px 0;
+        }
+
+        /* ============ SIDEBAR ============ */
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 70px;
+            width: 280px;
+            height: calc(100vh - 70px);
+            background: white;
+            box-shadow: 2px 0 15px rgba(0, 0, 0, 0.08);
+            overflow-y: auto;
+            transition: transform 0.3s ease;
+            z-index: 999;
+        }
+
+        .sidebar.hidden {
+            transform: translateX(-100%);
+        }
+
+        .sidebar-header {
+            padding: 20px;
+            border-bottom: 2px solid var(--lighter-pink);
+            margin-bottom: 15px;
+        }
+
+        .sidebar-header h3 {
+            color: var(--primary-pink);
+            font-size: 16px;
+            font-weight: 700;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sidebar-section {
+            margin-bottom: 25px;
+            padding: 0 15px;
+        }
+
+        .sidebar-section-title {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 0 10px;
+            margin-bottom: 10px;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 8px;
+        }
+
+        .sidebar-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 15px;
+            color: var(--text-dark);
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .sidebar-link:hover {
+            background: var(--lighter-pink);
+            color: var(--primary-pink);
+            padding-left: 20px;
+        }
+
+        .sidebar-link.active {
+            background: linear-gradient(135deg, var(--lighter-pink) 0%, #ffd4e5 100%);
+            color: var(--primary-pink);
+            font-weight: 600;
+            border-left: 4px solid var(--primary-pink);
+            padding-left: 11px;
+        }
+
+        .sidebar-link i {
+            width: 20px;
+            font-size: 16px;
+            text-align: center;
+        }
+
+        .sidebar-overlay {
+            position: fixed;
+            top: 70px;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            z-index: 998;
+        }
+
+        .sidebar-overlay.active {
+            display: block;
+        }
+
+        /* ============ MAIN CONTENT ============ */
+        .main-content {
+            margin-top: 70px;
+            margin-left: 280px;
+            padding: 30px;
+            transition: margin-left 0.3s ease;
+            min-height: calc(100vh - 70px);
+        }
+
+        .main-content.sidebar-hidden {
+            margin-left: 0;
+        }
+
+        .page-header {
+            margin-bottom: 30px;
+        }
+
+        .page-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+        }
+
+        .page-subtitle {
+            font-size: 14px;
+            color: var(--text-light);
+        }
+
+        /* ============ DASHBOARD GRID ============ */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .widget-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border: 1px solid var(--border-color);
+            cursor: pointer;
+        }
+
+        .widget-card:hover {
+            box-shadow: 0 10px 30px rgba(255, 107, 157, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .widget-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .widget-title {
+            font-size: 16px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .widget-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .widget-icon.pink { background: var(--lighter-pink); color: var(--primary-pink); }
+        .widget-icon.blue { background: #e3f2fd; color: #2196f3; }
+        .widget-icon.green { background: #e8f5e9; color: #4caf50; }
+        .widget-icon.purple { background: #f3e5f5; color: #9c27b0; }
+        .widget-icon.orange { background: #ffe0b2; color: #ff9800; }
+
+        .widget-menu {
+            background: none;
+            border: none;
+            font-size: 18px;
+            color: var(--text-light);
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .widget-menu:hover { color: var(--primary-pink); }
+
+        .widget-content {
+            margin-bottom: 20px;
+        }
+
+        .health-metric {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .health-metric:last-child { border-bottom: none; }
+
+        .metric-label {
+            font-size: 13px;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        .metric-value {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .metric-unit {
+            font-size: 12px;
+            color: var(--text-light);
+            font-weight: 400;
+        }
+
+        .health-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            background: var(--lighter-pink);
+            border-radius: 8px;
+            font-size: 12px;
+            color: var(--primary-pink);
+            font-weight: 600;
+            margin-top: 15px;
+        }
+
+        .health-status.good { background: #e8f5e9; color: #2e7d32; }
+        .health-status.warning { background: #fff3e0; color: #e65100; }
+        .health-status.danger { background: #ffebee; color: #c62828; }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: currentColor;
+        }
+
+        .widget-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, var(--primary-pink) 0%, #ff8fb3 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .widget-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 107, 157, 0.3);
+        }
+
+        /* ============ PROGRESS BAR ============ */
+        .progress-container {
+            margin: 15px 0;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+
+        .progress-bar-custom {
+            height: 8px;
+            background: var(--light-gray);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-pink) 0%, #ff8fb3 100%);
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+
+        /* ============ CHAT BOT ============ */
+        #chatbotContainer {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 2000;
+            display: none;
+        }
+
+        .chatbot-window {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            width: 350px;
+            max-height: 500px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chatbot-header {
+            background: linear-gradient(135deg, var(--primary-pink) 0%, #ff8fb3 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 15px 15px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chatbot-header h4 {
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+        }
+
+        .chatbot-close-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        #chatMessages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-height: 350px;
+        }
+
+        .chat-message {
+            padding: 10px 12px;
+            border-radius: 10px;
+            font-size: 13px;
+            max-width: 80%;
+            line-height: 1.4;
+        }
+
+        .chat-message.user {
+            align-self: flex-end;
+            background: var(--primary-pink);
+            color: white;
+        }
+
+        .chat-message.ai {
+            align-self: flex-start;
+            background: var(--lighter-pink);
+            color: var(--primary-pink);
+        }
+
+        .chatbot-input {
+            padding: 12px;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            gap: 8px;
+        }
+
+        .chatbot-input input {
+            flex: 1;
+            padding: 8px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            font-size: 13px;
+            outline: none;
+        }
+
+        .chatbot-input input:focus {
+            border-color: var(--primary-pink);
+            box-shadow: 0 0 0 3px rgba(255, 107, 157, 0.1);
+        }
+
+        .chatbot-input button {
+            background: linear-gradient(135deg, var(--primary-pink) 0%, #ff8fb3 100%);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #chatbotToggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1999;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-pink) 0%, #ff8fb3 100%);
+            color: white;
+            border: none;
+            box-shadow: 0 5px 20px rgba(255,107,157,0.3);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            transition: all 0.3s ease;
+        }
+
+        #chatbotToggle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 30px rgba(255,107,157,0.4);
+        }
+
+        /* ============ MODAL ============ */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--lighter-pink);
+        }
+
+        .modal-header h2 {
+            margin: 0;
+            color: var(--primary-pink);
+            font-size: 22px;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 28px;
+            color: var(--text-light);
+            cursor: pointer;
+        }
+
+        /* ============ RESPONSIVE ============ */
+        @media (max-width: 768px) {
+            .navbar-center { display: none; }
+            .search-box { display: none; }
+            .profile-info { display: none; }
+            .main-content { margin-left: 0; padding: 20px; }
+            .sidebar { transform: translateX(-100%); }
+            .sidebar.active { transform: translateX(0); }
+            .dashboard-grid { grid-template-columns: 1fr; }
+            .page-title { font-size: 24px; }
+        }
+
+        /* ============ SCROLLBAR ============ */
+        .sidebar::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .sidebar::-webkit-scrollbar-track {
+            background: var(--light-gray);
+        }
+
+        .sidebar::-webkit-scrollbar-thumb {
+            background: var(--primary-pink);
+            border-radius: 10px;
+        }
+
+        /* ============ ANIMATIONS ============ */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .widget-card {
+            animation: fadeIn 0.5s ease;
+        }
+
+        .widget-card:nth-child(2) { animation-delay: 0.1s; }
+        .widget-card:nth-child(3) { animation-delay: 0.2s; }
+        .widget-card:nth-child(4) { animation-delay: 0.3s; }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="top-navbar">
+        <div class="navbar-left">
+            <button class="hamburger-btn" id="hamburgerBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="navbar-logo">
+                <div class="navbar-logo-img">
+                    <img src="./umbilica_icon.png" alt="UMBILICA" title="UMBILICA - Maternal & Neonatal Healthcare">
+                </div>
+                <span>UMBILICA</span>
+            </div>
+        </div>
+
+        <div class="navbar-center">Dashboard</div>
+
+        <div class="navbar-right">
+            <input type="text" class="search-box" id="searchBox" placeholder="Search...">
+            
+            <div class="notification-icon" id="notificationBtn" title="Notifications">
+                <i class="fas fa-bell"></i>
+                <span class="notification-badge">5</span>
+            </div>
+
+            <div class="profile-section" id="profileBtn">
+                <div class="profile-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="profile-info">
+                    <div class="profile-name" id="navProfileName">Sarah</div>
+                    <div class="profile-role">Mother</div>
+                </div>
+            </div>
+
+            <!-- Profile Dropdown -->
+            <div class="profile-dropdown" id="profileDropdown">
+                <div class="profile-dropdown-header">
+                    <div class="profile-avatar" style="width: 50px; height: 50px;">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div>
+                        <div style="font-weight: 600; color: var(--text-dark);" id="dropdownName">Sarah Wilson</div>
+                        <div style="font-size: 12px; color: var(--text-light);" id="dropdownInfo">28 weeks pregnant</div>
+                    </div>
+                </div>
+                <button class="dropdown-item" onclick="navigateTo('profile')">
+                    <i class="fas fa-user-circle"></i>
+                    <span>My Profile</span>
+                </button>
+                <button class="dropdown-item" onclick="navigateTo('health-history')">
+                    <i class="fas fa-heart"></i>
+                    <span>Health Timeline</span>
+                </button>
+                <button class="dropdown-item" onclick="navigateTo('appointments')">
+                    <i class="fas fa-calendar"></i>
+                    <span>Appointments</span>
+                </button>
+                <button class="dropdown-item" onclick="navigateTo('settings')">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </button>
+                <div class="dropdown-divider"></div>
+                <button class="dropdown-item" onclick="logout()" style="color: #ff4757;">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sidebar -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h3><i class="fas fa-home"></i> UMBILICA</h3>
+        </div>
+
+        <!-- Overview -->
+        <div class="sidebar-section">
+            <div class="sidebar-section-title">Overview</div>
+            <ul class="sidebar-menu">
+                <li><a class="sidebar-link active" onclick="navigateTo('dashboard')" href="#"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+                <li><a class="sidebar-link" onclick="navigateTo('profile')" href="#"><i class="fas fa-user"></i> My Profile</a></li>
+                <li><a class="sidebar-link" onclick="navigateTo('health-history')" href="#"><i class="fas fa-history"></i> Health Timeline</a></li>
+            </ul>
+        </div>
+
+        <!-- Maternal Care -->
+        <div class="sidebar-section">
+            <div class="sidebar-section-title">Maternal Care</div>
+            <ul class="sidebar-menu">
+                <li><a class="sidebar-link" onclick="navigateTo('pregnancy')" href="#"><i class="fas fa-baby"></i> Pregnancy Tracker</a></li>
+                <li><a class="sidebar-link" onclick="navigateTo('fetal')" href="#"><i class="fas fa-heart"></i> Fetal Development</a></li>
+                <li><a class="sidebar-link" onclick="navigateTo('maternal-health')" href="#"><i class="fas fa-stethoscope"></i> Maternal Health</a></li>
+                <li><a class="sidebar-link" onclick="navigateTo('nutrition')" href="#"><i class="fas fa-apple-alt"></i> Nutrition</a></li>
+                <li><a class="sidebar-link" onclick="navigateTo('mental')" href="#"><i class="fas fa-brain"></i> Mental Wellness</a></li>
+            </ul>
+        </div>
+
+        <!-- Baby Care -->
+        <div class="sidebar-section">
+            <div class="sidebar-section-title">Baby Care</div>
+            <ul class="sidebar-menu">
+                <li><a class="sidebar-link" onclick="navigateTo('baby-growth')" href="#"><i class="fas fa-ruler"></i> Baby Growth</a></li>
+                <li><a class="sidebar-link" onclick="navigateTo('neonatal')" href="#"><i class="fas fa-heartbeat"></i> Neonatal Health</a></li>
+                <li><a class="sidebar-link" onclick="navigateTo('vaccination')" href="#"><i class="fas fa-syringe"></i> Vaccination</a></li>
+                <li><a class="sidebar-link" onclick="navigateTo('watch-insights')" href="#"><i class="fas fa-watch"></i> Watch Insights</a></li>
+            </ul>
+        </div>
+
+        <!-- AI & Health -->
+        <div class="sidebar-section">
+            <div class="sidebar-section-title">AI & Predictions</div>
+            <ul class="sidebar-menu">
+                <li><a class="sidebar-link" onclick="navigateTo('ai-predictions')" href="#"><i class="fas fa-brain"></i> AI Insights</a></li>
+                <li><a class="sidebar-link" onclick="navigateTo('baby-ai')" href="#"><i class="fas fa-baby"></i> Baby Predictions</a></li>
+            </ul>
+        </div>
+
+        <!-- Community & Support -->
+        <div class="sidebar-section">
+            <div class="sidebar-section-title">Community</div>
+            <ul class="sidebar-menu">
+                <li><a class="sidebar-link" onclick="navigateTo('community')" href="#"><i class="fas fa-users"></i> Community Feed</a></li>
+                <li><a class="sidebar-link" onclick="navigateTo('support-groups')" href="#"><i class="fas fa-comments"></i> Support Groups</a></li>
+            </ul>
+        </div>
+
+        <!-- Emergency Services -->
+        <div class="sidebar-section">
+            <div class="sidebar-section-title">Emergency</div>
+            <ul class="sidebar-menu">
+                <li><a class="sidebar-link" onclick="navigateTo('sos-emergency')" href="#"><i class="fas fa-exclamation-circle" style="color: #f44336;"></i> SOS & Emergency</a></li>
+            </ul>
+        </div>
+
+        <!-- Health Management -->
+        <div class="sidebar-section">
+            <div class="sidebar-section-title">Management</div>
+            <ul class="sidebar-menu">
+                <li><a class="sidebar-link" onclick="navigateTo('appointments')" href="#"><i class="fas fa-calendar"></i> Appointments</a></li>
+                <li><a class="sidebar-link" onclick="navigateTo('settings')" href="#"><i class="fas fa-cog"></i> Settings</a></li>
+            </ul>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+        <div id="pageContainer">
+            <!-- Pages will load here -->
+        </div>
+    </main>
+
+    <!-- Chatbot Toggle Button -->
+    <button id="chatbotToggle">
+        <i class="fas fa-heart"></i>
+    </button>
+
+    <!-- Chatbot Container -->
+    <div id="chatbotContainer">
+        <div class="chatbot-window">
+            <div class="chatbot-header">
+                <h4><i class="fas fa-heart"></i> UMBILICA Assistant</h4>
+                <button class="chatbot-close-btn" onclick="closeChatbot()">×</button>
+            </div>
+            <div id="chatMessages">
+                <div class="chat-message ai">
+                    👋 Hi! I'm UMBILICA, your AI health assistant. Ask me about pregnancy, nutrition, baby care, or health concerns!
+                </div>
+            </div>
+            <div class="chatbot-input">
+                <input id="chatInput" type="text" placeholder="Ask me anything...">
+                <button onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Details -->
+    <div class="modal-overlay" id="detailsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Details</h2>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div id="modalBody">
+                <!-- Content will load here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="config.js"></script>
+    <script src="core-system.js"></script>
+    <script src="enhanced-pages.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@google/generative-ai"></script>
+
+    <script>
+        // ============ INITIALIZATION ============
+        let currentPage = 'dashboard';
+        const hamburgerBtn = document.getElementById('hamburgerBtn');
+        const sidebar = document.getElementById('sidebar');
+        const sidebarOverlay = document.getElementById('sidebarOverlay');
+        const mainContent = document.getElementById('mainContent');
+        const profileBtn = document.getElementById('profileBtn');
+        const profileDropdown = document.getElementById('profileDropdown');
+
+        // ============ SIDEBAR TOGGLE ============
+        hamburgerBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            console.log('Hamburger clicked, sidebar.hidden:', sidebar.classList.contains('hidden'));
+            sidebar.classList.toggle('hidden');
+            mainContent.classList.toggle('sidebar-hidden');
+            if (window.innerWidth <= 768) {
+                sidebar.classList.toggle('active');
+                sidebarOverlay.classList.toggle('active');
+            }
+        });
+
+        sidebarOverlay.addEventListener('click', () => {
+            sidebar.classList.remove('active');
+            sidebarOverlay.classList.remove('active');
+        });
+
+        // Close sidebar when link clicked on mobile
+        document.querySelectorAll('.sidebar-link').forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth <= 768) {
+                    sidebar.classList.remove('active');
+                    sidebarOverlay.classList.remove('active');
+                }
+            });
+        });
+
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 768) {
+                sidebar.classList.remove('active');
+                sidebarOverlay.classList.remove('active');
+            }
+        });
+
+        // ============ PROFILE DROPDOWN ============
+        profileBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            profileDropdown.classList.toggle('active');
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!profileBtn.contains(e.target) && !profileDropdown.contains(e.target)) {
+                profileDropdown.classList.remove('active');
+            }
+        });
+
+        // ============ UPDATE PROFILE INFO ============
+        function updateProfileInfo() {
+            const user = UmbilicaApp.db.getCurrentUser();
+            if (user) {
+                document.getElementById('navProfileName').textContent = user.name?.split(' ')[0] || 'Sarah';
+                document.getElementById('dropdownName').textContent = user.name || 'Sarah Wilson';
+                document.getElementById('dropdownInfo').textContent = user.age ? user.age + ' years old • Mother' : '28 weeks pregnant';
+            }
+        }
+
+        // ============ CHATBOT ============
+        const chatbotToggle = document.getElementById('chatbotToggle');
+        const chatbotContainer = document.getElementById('chatbotContainer');
+        const chatInput = document.getElementById('chatInput');
+        let isChatbotOpen = false;
+
+        chatbotToggle.addEventListener('click', () => {
+            isChatbotOpen = !isChatbotOpen;
+            chatbotContainer.style.display = isChatbotOpen ? 'block' : 'none';
+            chatbotToggle.style.display = isChatbotOpen ? 'none' : 'flex';
+            if (isChatbotOpen) chatInput.focus();
+        });
+
+        function closeChatbot() {
+            isChatbotOpen = false;
+            chatbotContainer.style.display = 'none';
+            chatbotToggle.style.display = 'flex';
+        }
+
+        async function sendMessage() {
+            const message = chatInput.value.trim();
+            if (!message) return;
+
+            // Add user message
+            const userDiv = document.createElement('div');
+            userDiv.className = 'chat-message user';
+            userDiv.textContent = message;
+            document.getElementById('chatMessages').appendChild(userDiv);
+
+            chatInput.value = '';
+
+            // Get AI response
+            try {
+                const response = await UmbilicaApp.chatbot.sendMessage(message, 'User is 28 weeks pregnant');
+                const aiDiv = document.createElement('div');
+                aiDiv.className = 'chat-message ai';
+                aiDiv.textContent = response;
+                document.getElementById('chatMessages').appendChild(aiDiv);
+
+                document.getElementById('chatMessages').scrollTop = document.getElementById('chatMessages').scrollHeight;
+            } catch (error) {
+                console.error('Chat error:', error);
+            }
+        }
+
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendMessage();
+        });
+
+        // ============ MODAL ============
+        function openModal(title, content) {
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalBody').innerHTML = content;
+            document.getElementById('detailsModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('detailsModal').classList.remove('active');
+        }
+
+        // ============ PAGE NAVIGATION ============
+        function navigateTo(page) {
+            currentPage = page;
+            updateActiveLink();
+            renderPage(page);
+            window.scrollTo(0, 0);
+        }
+
+        function updateActiveLink() {
+            document.querySelectorAll('.sidebar-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            document.querySelector(`[onclick="navigateTo('${currentPage}')"]`)?.classList.add('active');
+        }
+
+        function renderPage(page) {
+            const container = document.getElementById('pageContainer');
+            
+            switch(page) {
+                case 'dashboard':
+                    renderDashboard(container);
+                    document.querySelector('.navbar-center').textContent = 'Dashboard';
+                    break;
+                case 'profile':
+                    renderProfile(container);
+                    document.querySelector('.navbar-center').textContent = 'My Profile';
+                    break;
+                case 'pregnancy':
+                    renderPregnancy(container);
+                    document.querySelector('.navbar-center').textContent = 'Pregnancy Tracker';
+                    break;
+                case 'fetal':
+                    renderFetal(container);
+                    document.querySelector('.navbar-center').textContent = 'Fetal Development';
+                    break;
+                case 'maternal-health':
+                    renderMaternalHealth(container);
+                    document.querySelector('.navbar-center').textContent = 'Maternal Health';
+                    break;
+                case 'ai-predictions':
+                    renderAIPredictions(container);
+                    document.querySelector('.navbar-center').textContent = 'AI Predictions';
+                    break;
+                case 'baby-ai':
+                    renderBabyAI(container);
+                    document.querySelector('.navbar-center').textContent = 'Baby Predictions';
+                    break;
+                case 'community':
+                    renderCommunity(container);
+                    document.querySelector('.navbar-center').textContent = 'Community Feed';
+                    break;
+                case 'nutrition':
+                    renderNutrition(container);
+                    document.querySelector('.navbar-center').textContent = 'Nutrition';
+                    break;
+                case 'mental':
+                    renderMental(container);
+                    document.querySelector('.navbar-center').textContent = 'Mental Wellness';
+                    break;
+                case 'baby-growth':
+                    renderBabyGrowth(container);
+                    document.querySelector('.navbar-center').textContent = 'Baby Growth';
+                    break;
+                case 'neonatal':
+                    renderNeonatal(container);
+                    document.querySelector('.navbar-center').textContent = 'Neonatal Health';
+                    break;
+                case 'vaccination':
+                    renderVaccination(container);
+                    document.querySelector('.navbar-center').textContent = 'Vaccination';
+                    break;
+                case 'watch-insights':
+                    renderWatchInsights(container);
+                    document.querySelector('.navbar-center').textContent = 'Watch Insights';
+                    break;
+                case 'support-groups':
+                    renderSupportGroups(container);
+                    document.querySelector('.navbar-center').textContent = 'Support Groups';
+                    break;
+                case 'appointments':
+                    renderAppointments(container);
+                    document.querySelector('.navbar-center').textContent = 'Appointments';
+                    break;
+                case 'sos-emergency':
+                    renderSOS(container);
+                    document.querySelector('.navbar-center').textContent = 'SOS & Emergency';
+                    break;
+                case 'settings':
+                    renderSettings(container);
+                    document.querySelector('.navbar-center').textContent = 'Settings';
+                    break;
+                default:
+                    renderDashboard(container);
+            }
+        }
+
+        // ============ PAGE RENDERERS ============
+        function renderDashboard(container) {
+            const user = UmbilicaApp.db.getCurrentUser();
+            const healthData = user ? UmbilicaApp.db.getLatestHealthData(user.id) : null;
+
+            container.innerHTML = `
+                <div class="page-header">
+                    <h1 class="page-title">Welcome Back, ${user?.name?.split(' ')[0] || 'Sarah'}! 👋</h1>
+                    <p class="page-subtitle">28 weeks pregnant • Due Date: April 15, 2025</p>
+                </div>
+
+                <div class="dashboard-grid">
+                    <!-- Mother's Health -->
+                    <div class="widget-card" onclick="showDetails('mothers-health', event)">
+                        <div class="widget-header">
+                            <div class="widget-title">
+                                <div class="widget-icon pink"><i class="fas fa-heart"></i></div>
+                                Mother's Health
+                            </div>
+                            <div style="display: flex; gap: 10px; align-items: center;">
+                                <button onclick="navigateTo('watch-insights')" style="background: none; border: none; color: var(--primary-pink); cursor: pointer; font-size: 16px;" title="Watch Insights">
+                                    <i class="fas fa-watch"></i> <span style="font-size: 11px; margin-left: 4px;">Live</span>
+                                </button>
+                                <button class="widget-menu" onclick="event.stopPropagation()">
+                                    <i class="fas fa-ellipsis-v"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="widget-content">
+                            <div class="health-metric">
+                                <span class="metric-label">Blood Pressure</span>
+                                <span class="metric-value">120/80 <span class="metric-unit">mmHg</span></span>
+                            </div>
+                            <div class="health-metric">
+                                <span class="metric-label">Heart Rate</span>
+                                <span class="metric-value">72 <span class="metric-unit">bpm</span></span>
+                            </div>
+                            <div class="health-metric">
+                                <span class="metric-label">Weight</span>
+                                <span class="metric-value">68 <span class="metric-unit">kg</span></span>
+                            </div>
+                            <div class="health-metric">
+                                <span class="metric-label">Blood Sugar</span>
+                                <span class="metric-value">95 <span class="metric-unit">mg/dL</span></span>
+                            </div>
+                            <!-- Watch Live Readings -->
+                            <div style="margin-top: 15px; padding: 12px; background: var(--lighter-pink); border-radius: 8px; border-left: 4px solid var(--primary-pink);">
+                                <div style="font-size: 11px; color: var(--primary-pink); font-weight: 700; margin-bottom: 8px; text-transform: uppercase;">⌚ Watch Live Readings</div>
+                                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+                                    <div style="text-align: center; padding: 8px; background: white; border-radius: 6px;">
+                                        <div style="font-size: 10px; color: var(--text-light); margin-bottom: 4px;">Heart Rate</div>
+                                        <div style="font-size: 14px; font-weight: 700; color: var(--primary-pink);">72 <span style="font-size: 10px;">bpm</span></div>
+                                    </div>
+                                    <div style="text-align: center; padding: 8px; background: white; border-radius: 6px;">
+                                        <div style="font-size: 10px; color: var(--text-light); margin-bottom: 4px;">SpO₂</div>
+                                        <div style="font-size: 14px; font-weight: 700; color: var(--primary-pink);">98 <span style="font-size: 10px;">%</span></div>
+                                    </div>
+                                    <div style="text-align: center; padding: 8px; background: white; border-radius: 6px;">
+                                        <div style="font-size: 10px; color: var(--text-light); margin-bottom: 4px;">Steps</div>
+                                        <div style="font-size: 14px; font-weight: 700; color: var(--primary-pink);">8.2k</div>
+                                    </div>
+                                    <div style="text-align: center; padding: 8px; background: white; border-radius: 6px;">
+                                        <div style="font-size: 10px; color: var(--text-light); margin-bottom: 4px;">Calories</div>
+                                        <div style="font-size: 14px; font-weight: 700; color: var(--primary-pink);">562</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="health-status good">
+                                <span class="status-dot"></span>
+                                All Parameters Normal
+                            </div>
+                        </div>
+                        <button class="widget-btn">View Full Report</button>
+                    </div>
+
+                    <!-- Baby's Health -->
+                    <div class="widget-card" onclick="showDetails('baby-health', event)">
+                        <div class="widget-header">
+                            <div class="widget-title">
+                                <div class="widget-icon blue"><i class="fas fa-baby"></i></div>
+                                Baby's Health
+                            </div>
+                            <button class="widget-menu" onclick="event.stopPropagation()">
+                                <i class="fas fa-ellipsis-v"></i>
+                            </button>
+                        </div>
+                        <div class="widget-content">
+                            <div class="health-metric">
+                                <span class="metric-label">Gestational Age</span>
+                                <span class="metric-value">28 <span class="metric-unit">weeks</span></span>
+                            </div>
+                            <div class="health-metric">
+                                <span class="metric-label">Baby Weight</span>
+                                <span class="metric-value">1200 <span class="metric-unit">grams</span></span>
+                            </div>
+                            <div class="health-metric">
+                                <span class="metric-label">Heart Rate</span>
+                                <span class="metric-value">145 <span class="metric-unit">bpm</span></span>
+                            </div>
+                            <div class="health-metric">
+                                <span class="metric-label">Movement</span>
+                                <span class="metric-value">Active <span class="metric-unit">✓</span></span>
+                            </div>
+                            <div class="health-status good">
+                                <span class="status-dot"></span>
+                                Development Normal
+                            </div>
+                        </div>
+                        <button class="widget-btn">View Timeline</button>
+                    </div>
+
+                    <!-- AI Risk Assessment -->
+                    <div class="widget-card" onclick="showDetails('ai-assessment', event)">
+                        <div class="widget-header">
+                            <div class="widget-title">
+                                <div class="widget-icon pink"><i class="fas fa-brain"></i></div>
+                                AI Risk Assessment
+                            </div>
+                            <button class="widget-menu" onclick="event.stopPropagation()">
+                                <i class="fas fa-ellipsis-v"></i>
+                            </button>
+                        </div>
+                        <div class="widget-content">
+                            <div class="health-metric">
+                                <span class="metric-label">Pregnancy Risk</span>
+                                <span class="metric-value" style="color: #2e7d32;">Low ↓</span>
+                            </div>
+                            <div class="health-metric">
+                                <span class="metric-label">Maternal Risk</span>
+                                <span class="metric-value" style="color: #2e7d32;">Low ↓</span>
+                            </div>
+                            <div class="health-metric">
+                                <span class="metric-label">Sepsis Risk</span>
+                                <span class="metric-value" style="color: #2e7d32;">Low ↓</span>
+                            </div>
+                            <div class="health-metric">
+                                <span class="metric-label">Fetal Health</span>
+                                <span class="metric-value" style="color: #2e7d32;">Normal ✓</span>
+                            </div>
+                            <div class="health-status good">
+                                <span class="status-dot"></span>
+                                14 Models Analyzed
+                            </div>
+                        </div>
+                        <button class="widget-btn">View All Models</button>
+                    </div>
+
+                    <!-- Upcoming Appointments -->
+                    <div class="widget-card" onclick="showDetails('appointments-list', event)">
+                        <div class="widget-header">
+                            <div class="widget-title">
+                                <div class="widget-icon green"><i class="fas fa-calendar-check"></i></div>
+                                Upcoming Appointments
+                            </div>
+                            <button class="widget-menu" onclick="event.stopPropagation()">
+                                <i class="fas fa-ellipsis-v"></i>
+                            </button>
+                        </div>
+                        <div class="widget-content">
+                            <div style="display: flex; flex-direction: column; gap: 12px;">
+                                <div style="padding: 10px 0; border-bottom: 1px solid var(--light-gray); display: flex; justify-content: space-between; align-items: center;">
+                                    <div>
+                                        <div style="font-size: 12px; color: var(--primary-pink); font-weight: 600;">Today</div>
+                                        <div style="font-size: 13px; color: var(--text-dark);">Regular Checkup with Dr. Sarah</div>
+                                    </div>
+                                    <span style="font-size: 11px; padding: 4px 8px; background: var(--lighter-pink); color: var(--primary-pink); border-radius: 4px; font-weight: 600;">In 2h</span>
+                                </div>
+                                <div style="padding: 10px 0; border-bottom: 1px solid var(--light-gray); display: flex; justify-content: space-between; align-items: center;">
+                                    <div>
+                                        <div style="font-size: 12px; color: var(--primary-pink); font-weight: 600;">Dec 20</div>
+                                        <div style="font-size: 13px; color: var(--text-dark);">Ultrasound Scan</div>
+                                    </div>
+                                    <span style="font-size: 11px; padding: 4px 8px; background: var(--lighter-pink); color: var(--primary-pink); border-radius: 4px; font-weight: 600;">Scheduled</span>
+                                </div>
+                                <div style="padding: 10px 0; display: flex; justify-content: space-between; align-items: center;">
+                                    <div>
+                                        <div style="font-size: 12px; color: var(--primary-pink); font-weight: 600;">Jan 10</div>
+                                        <div style="font-size: 13px; color: var(--text-dark);">Prenatal Classes</div>
+                                    </div>
+                                    <span style="font-size: 11px; padding: 4px 8px; background: var(--lighter-pink); color: var(--primary-pink); border-radius: 4px; font-weight: 600;">Scheduled</span>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="widget-btn">View All</button>
+                    </div>
+
+                    <!-- Today's Reminders & To-Do List -->
+                    <div class="widget-card" onclick="showDetails('reminders', event)">
+                        <div class="widget-header">
+                            <div class="widget-title">
+                                <div class="widget-icon purple"><i class="fas fa-tasks"></i></div>
+                                Today's To-Do & Reminders
+                            </div>
+                            <button class="widget-menu" onclick="event.stopPropagation()">
+                                <i class="fas fa-ellipsis-v"></i>
+                            </button>
+                        </div>
+                        <div class="widget-content">
+                            <div style="display: flex; flex-direction: column; gap: 10px;">
+                                <!-- Task 1 -->
+                                <div style="padding: 10px; background: var(--lighter-pink); border-radius: 8px; display: flex; gap: 10px; align-items: start;">
+                                    <input type="checkbox" checked style="width: 16px; height: 16px; cursor: pointer; accent-color: var(--primary-pink); margin-top: 2px;">
+                                    <div style="flex: 1;">
+                                        <div style="font-size: 12px; font-weight: 600; color: var(--primary-pink); text-decoration: line-through; opacity: 0.7;">💊 Take Prenatal Vitamins</div>
+                                        <div style="font-size: 11px; color: var(--text-light);">Completed at 8:30 AM</div>
+                                    </div>
+                                </div>
+
+                                <!-- Task 2 -->
+                                <div style="padding: 10px; background: #fff3e0; border-radius: 8px; display: flex; gap: 10px; align-items: start;">
+                                    <input type="checkbox" style="width: 16px; height: 16px; cursor: pointer; accent-color: #ff9800; margin-top: 2px;">
+                                    <div style="flex: 1;">
+                                        <div style="font-size: 12px; font-weight: 600; color: #e65100;">💧 Drink 8 glasses of water</div>
+                                        <div style="font-size: 11px; color: var(--text-light);">Progress: 5/8 glasses</div>
+                                        <div style="width: 100%; height: 3px; background: #e0e0e0; border-radius: 2px; margin-top: 4px;">
+                                            <div style="width: 62.5%; height: 100%; background: #ff9800; border-radius: 2px;"></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Task 3 -->
+                                <div style="padding: 10px; background: #e8f5e9; border-radius: 8px; display: flex; gap: 10px; align-items: start;">
+                                    <input type="checkbox" style="width: 16px; height: 16px; cursor: pointer; accent-color: #4caf50; margin-top: 2px;">
+                                    <div style="flex: 1;">
+                                        <div style="font-size: 12px; font-weight: 600; color: #2e7d32;">🚶 30 mins walk or stretching</div>
+                                        <div style="font-size: 11px; color: var(--text-light);">Due before 5:00 PM</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="widget-btn" onclick="navigateTo('appointments')">View Full To-Do List</button>
+                    </div>
+
+                    <!-- Health Statistics -->
+                    <div class="widget-card" onclick="showDetails('stats', event)">
+                        <div class="widget-header">
+                            <div class="widget-title">
+                                <div class="widget-icon orange"><i class="fas fa-chart-pie"></i></div>
+                                Health Statistics
+                            </div>
+                            <button class="widget-menu" onclick="event.stopPropagation()">
+                                <i class="fas fa-ellipsis-v"></i>
+                            </button>
+                        </div>
+                        <div class="widget-content">
+                            <div class="health-metric">
+                                <span class="metric-label">Total Records</span>
+                                <span class="metric-value">24</span>
+                            </div>
+                            <div class="health-metric">
+                                <span class="metric-label">AI Models Active</span>
+                                <span class="metric-value">14</span>
+                            </div>
+                            <div class="health-metric">
+                                <span class="metric-label">Model Accuracy</span>
+                                <span class="metric-value">96.5%</span>
+                            </div>
+                            <div class="progress-container">
+                                <div class="progress-label">
+                                    <span>Pregnancy Progress</span>
+                                    <span>70%</span>
+                                </div>
+                                <div class="progress-bar-custom">
+                                    <div class="progress-fill" style="width: 70%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="widget-btn">View Detailed Stats</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ============ PROFILE PAGE ============
+        function renderProfile(container) {
+            const user = UmbilicaApp.db.getCurrentUser();
+
+            container.innerHTML = `
+                <div class="page-header">
+                    <h1 class="page-title">My Profile</h1>
+                    <p class="page-subtitle">Your personal health information</p>
+                </div>
+
+                <div class="dashboard-grid" style="grid-template-columns: 1fr;">
+                    <div class="widget-card">
+                        <div class="widget-header">
+                            <div class="widget-title">
+                                <div class="widget-icon pink"><i class="fas fa-user"></i></div>
+                                Personal Information
+                            </div>
+                        </div>
+                        <div class="widget-content">
+                            <div class="health-metric">
+                                <span class="metric-label">Full Name</span>
+                                <span class="metric-value">${user?.name || 'Sarah Wilson'}</span>
+                            </div>
+                            <div class="health-metric">
+                                <span class="metric-label">Email</span>
+                                <span class="metric-value">${user?.email || 'sarah@email.com'}</span>
+                            </div>
+                            <div class="health-metric">
+                                <span class="metric-label">Age</span>
+                                <span class="metric-value">${user?.age || 28} years</span>
+                            </div>
+                            <div class="health-metric">
+                                <span class="metric-label">Role</span>
+                                <span class="metric-value">${user?.role === 'mother' ? '👩‍🤰 Pregnant Mother' : 'Family Member'}</span>
+                            </div>
+                            <div class="health-metric">
+                                <span class="metric-label">Member Since</span>
+                                <span class="metric-value">${user?.createdAt ? new Date(user.createdAt).toLocaleDateString() : 'Dec 10, 2024'}</span>
+                            </div>
+                        </div>
+                        <button class="widget-btn">Edit Profile</button>
+                    </div>
+
+                    <div class="widget-card">
+                        <div class="widget-header">
+                            <div class="widget-title">
+                                <div class="widget-icon blue"><i class="fas fa-heart-pulse"></i></div>
+                                Pregnancy Information
+                            </div>
+                        </div>
+                        <div class="widget-content">
+                            <div class="health-metric">
+                                <span class="metric-label">Gestational Age</span>
+                                <span class="metric-value">28 weeks</span>
+                            </div>
+                            <div class="health-metric">
+                                <span class="metric-label">Due Date</span>
+                                <span class="metric-value">April 15, 2025</span>
+                            </div>
+                            <div class="health-metric">
+                                <span class="metric-label">Trimester</span>
+                                <span class="metric-value">3rd Trimester</span>
+                            </div>
+                            <div class="health-metric">
+                                <span class="metric-label">Days Remaining</span>
+                                <span class="metric-value">84 days</span>
+                            </div>
+                            <div class="progress-container">
+                                <div class="progress-label">
+                                    <span>Pregnancy Progress</span>
+                                    <span>70%</span>
+                                </div>
+                                <div class="progress-bar-custom">
+                                    <div class="progress-fill" style="width: 70%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="widget-card">
+                        <div class="widget-header">
+                            <div class="widget-title">
+                                <div class="widget-icon green"><i class="fas fa-stethoscope"></i></div>
+                                Health Overview
+                            </div>
+                        </div>
+                        <div class="widget-content">
+                            <div class="health-metric">
+                                <span class="metric-label">Blood Type</span>
+                                <span class="metric-value">O+</span>
+                            </div>
+                            <div class="health-metric">
+                                <span class="metric-label">Height</span>
+                                <span class="metric-value">165 cm</span>
+                            </div>
+                            <div class="health-metric">
+                                <span class="metric-label">Pre-Pregnancy Weight</span>
+                                <span class="metric-value">62 kg</span>
+                            </div>
+                            <div class="health-metric">
+                                <span class="metric-label">Current Weight</span>
+                                <span class="metric-value">68 kg</span>
+                            </div>
+                            <div class="health-metric">
+                                <span class="metric-label">Weight Gain</span>
+                                <span class="metric-value">+6 kg (Normal)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ============ PREGNANCY TRACKER ============
+        function renderPregnancy(container) {
+            container.innerHTML = `
+                <div class="page-header">
+                    <h1 class="page-title">Pregnancy Tracker</h1>
+                    <p class="page-subtitle">Track your pregnancy week by week</p>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="widget-card">
+                        <div class="widget-header">
+                            <div class="widget-title">
+                                <div class="widget-icon pink"><i class="fas fa-heart-pulse"></i></div>
+                                Enter Pregnancy Data
+                            </div>
+                        </div>
+                        <form onsubmit="submitPregnancyData(event)" class="widget-content" style="display: flex; flex-direction: column; gap: 15px;">
+                            <div class="form-group">
+                                <label style="font-weight: 600; color: var(--text-dark); font-size: 13px;">Gestational Age (Weeks)</label>
+                                <input type="number" id="gestationWeeks" min="1" max="42" placeholder="28" required style="padding: 10px 12px; border: 1px solid var(--border-color); border-radius: 8px; font-size: 13px;">
+                            </div>
+                            <div class="form-group">
+                                <label style="font-weight: 600; color: var(--text-dark); font-size: 13px;">Fetal Weight (grams)</label>
+                                <input type="number" id="fetalWeight" min="100" placeholder="1200" required style="padding: 10px 12px; border: 1px solid var(--border-color); border-radius: 8px; font-size: 13px;">
+                            </div>
+                            <div class="form-group">
+                                <label style="font-weight: 600; color: var(--text-dark); font-size: 13px;">Fetal Heart Rate (bpm)</label>
+                                <input type="number" id="fetalHeartRate" min="80" max="180" placeholder="145" required style="padding: 10px 12px; border: 1px solid var(--border-color); border-radius: 8px; font-size: 13px;">
+                            </div>
+                            <div class="form-group">
+                                <label style="font-weight: 600; color: var(--text-dark); font-size: 13px;">Blood Pressure</label>
+                                <input type="text" id="bloodPressure" placeholder="120/80" required style="padding: 10px 12px; border: 1px solid var(--border-color); border-radius: 8px; font-size: 13px;">
+                            </div>
+                            <button type="submit" class="widget-btn">Submit & Get Predictions</button>
+                        </form>
+                    </div>
+
+                    <div class="widget-card">
+                        <div class="widget-header">
+                            <div class="widget-title">
+                                <div class="widget-icon blue"><i class="fas fa-brain"></i></div>
+                                AI Predictions
+                            </div>
+                        </div>
+                        <div class="widget-content">
+                            <div id="pregnancyPredictions" style="display: none;">
+                                <div class="health-metric">
+                                    <span class="metric-label">Fetal Health Status</span>
+                                    <span class="metric-value" id="pred-fetal-health">Normal</span>
+                                </div>
+                                <div class="health-metric">
+                                    <span class="metric-label">Fetal Growth Percentile</span>
+                                    <span class="metric-value" id="pred-growth-percentile">55%</span>
+                                </div>
+                                <div class="health-metric">
+                                    <span class="metric-label">Pregnancy Risk Level</span>
+                                    <span class="metric-value" id="pred-pregnancy-risk" style="color: #2e7d32;">Low</span>
+                                </div>
+                                <div class="health-metric">
+                                    <span class="metric-label">Confidence Score</span>
+                                    <span class="metric-value" id="pred-confidence">94.2%</span>
+                                </div>
+                            </div>
+                            <div id="pregnancyNoPredictions" style="text-align: center; color: var(--text-light);">
+                                <p>No predictions yet. Submit data to get AI insights.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="widget-card" style="grid-column: 1 / -1;">
+                        <div class="widget-header">
+                            <div class="widget-title">
+                                <div class="widget-icon green"><i class="fas fa-history"></i></div>
+                                Data History
+                            </div>
+                        </div>
+                        <div class="widget-content">
+                            <div id="pregnancyHistory" style="max-height: 300px; overflow-y: auto;">
+                                <div style="padding: 20px; text-align: center; color: var(--text-light);">
+                                    <p>No records yet. Enter data above.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function submitPregnancyData(event) {
+            event.preventDefault();
+            const user = UmbilicaApp.db.getCurrentUser();
+            if (!user) {
+                alert('Please login first');
+                return;
+            }
+
+            const healthData = {
+                gestationWeeks: parseInt(document.getElementById('gestationWeeks').value),
+                fetalWeight: parseInt(document.getElementById('fetalWeight').value),
+                fetalHeartRate: parseInt(document.getElementById('fetalHeartRate').value),
+                bloodPressure: document.getElementById('bloodPressure').value
+            };
+
+            UmbilicaApp.db.addHealthData(user.id, healthData);
+            
+            document.getElementById('pregnancyPredictions').style.display = 'block';
+            document.getElementById('pregnancyNoPredictions').style.display = 'none';
+            
+            event.target.reset();
+            alert('✅ Data submitted! Predictions updated.');
+        }
+
+        // ============ FETAL DEVELOPMENT ============
+        function renderFetal(container) {
+            container.innerHTML = `
+                <div class="page-header">
+                    <h1 class="page-title">Fetal Development</h1>
+                    <p class="page-subtitle">Monitor your baby's growth week by week</p>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="widget-card" onclick="showDetails('fetal-measurements', event)">
+                        <div class="widget-header">
+                            <div class="widget-title">
+                                <div class="widget-icon blue"><i class="fas fa-ruler"></i></div>
+                                Week 28 Development
+                            </div>
+                            <button class="widget-menu" onclick="event.stopPropagation()">
+                                <i class="fas fa-ellipsis-v"></i>
+                            </button>
+                        </div>
+                        <div class="widget-content">
+                            <div class="health-metric">
+                                <span class="metric-label">Crown-Rump Length</span>
+                                <span class="metric-value">24.8 <span class="metric-unit">cm</span></span>
+                            </div>
+                            <div class="health-metric">
+                                <span class="metric-label">Biparietal Diameter</span>
+                                <span class="metric-value">7.2 <span class="metric-unit">cm</span></span>
+                            </div>
+                            <div class="health-metric">
+                                <span class="metric-label">Femur Length</span>
+                                <span class="metric-value">5.3 <span class="metric-unit">cm</span></span>
+                            </div>
+                            <div class="health-metric">
+                                <span class="metric-label">Estimated Weight</span>
+                                <span class="metric-value">1200 <span class="metric-unit">grams</span></span>
+                            </div>
+                            <div class="health-status good">
+                                <span class="status-dot"></span>
+                                On Track
+                            </div>
+                        </div>
+                        <button class="widget-btn">View Details</button>
+                    </div>
+
+                    <div class="widget-card">
+                        <div class="widget-header">
+                            <div class="widget-title">
+                                <div class="widget-icon pink"><i class="fas fa-chart-line"></i></div>
+                                Growth Progress
+                            </div>
+                        </div>
+                        <div class="widget-content">
+                            <div class="health-metric">
+                                <span class="metric-label">Weight Percentile</span>
+                                <span class="metric-value">55th</span>
+                            </div>
+                            <div class="health-metric">
+                                <span class="metric-label">Size Category</span>
+                                <span class="metric-value">Normal</span>
+                            </div>
+                            <div class="health-metric">
+                                <span class="metric-label">Growth Rate</span>
+                                <span class="metric-value">Steady</span>
+                            </div>
+                            <div class="progress-container">
+                                <div class="progress-label">
+                                    <span>Weight Progress</span>
+                                    <span>55%</span>
+                                </div>
+                                <div class="progress-bar-custom">
+                                    <div class="progress-fill" style="width: 55%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="widget-card">
+                        <div class="widget-header">
+                            <div class="widget-title">
+                                <div class="widget-icon green"><i class="fas fa-heart"></i></div>
+                                Baby Development
+                            </div>
+                        </div>
+                        <div class="widget-content">
+                            <div style="padding: 12px; background: var(--lighter-pink); border-radius: 8px; margin-bottom: 10px;">
+                                <div style="font-size: 13px; font-weight: 600; color: var(--primary-pink); margin-bottom: 4px;">👀 Week 28 Milestone</div>
+                                <ul style="margin: 8px 0; padding-left: 20px; color: var(--text-dark); font-size: 12px;">
+                                    <li>Baby can recognize voices</li>
+                                    <li>Eyes can open and close</li>
+                                    <li>Baby hiccups are more frequent</li>
+                                    <li>Brain rapidly developing</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <button class="widget-btn">Learn More</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ============ MATERNAL HEALTH ============
+        function renderMaternalHealth(container) {
+            container.innerHTML = `
+                <div class="page-header">
+                    <h1 class="page-title">Maternal Health</h1>
+                    <p class="page-subtitle">Monitor your health during pregnancy</p>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="widget-card" onclick="showDetails('maternal-vitals', event)">
+                        <div class="widget-header">
+                            <div class="widget-title">
+                                <div class="widget-icon pink"><i class="fas fa-heartbeat"></i></div>
+                                Current Vitals
+                            </div>
+                            <button class="widget-menu" onclick="event.stopPropagation()">
+                                <i class="fas fa-ellipsis-v"></i>
+                            </button>
+                        </div>
+                        <div class="widget-content">
+                            <div class="health-metric">
+                                <span class="metric-label">Blood Pressure</span>
+                                <span class="metric-value">120/80 <span class="metric-unit">mmHg</span></span>
+                            </div>
+                            <div class="health-metric">
+                                <span class="metric-label">Heart Rate</span>
+                                <span class="metric-value">72 <span class="metric-unit">bpm</span></span>
+                            </div>
+                            <div class="health-metric">
+                                <span class="metric-label">Blood Sugar</span>
+                                <span class="metric-value">95 <span class="metric-unit">mg/dL</span></span>
+                            </div>
+                            <div class="health-metric">
+                                <span class="metric-label">Hemoglobin</span>
+                                <span class="metric-value">11.5 <span class="metric-unit">g/dL</span></span>
+                            </div>
+                            <div class="health-status good">
+                                <span class="status-dot"></span>
+                                All Normal
+                            </div>
+                        </div>
+                        <button class="widget-btn">View Full Report</button>
+                    </div>
+
+                    <div class="widget-card" onclick="showDetails('health-risks', event)">
+                        <div class="widget-header">
+                            <div class="widget-title">
+                                <div class="widget-icon orange"><i class="fas fa-exclamation-triangle"></i></div>
+                                Health Risks
+                            </div>
+                            <button class="widget-menu" onclick="event.stopPropagation()">
+                                <i class="fas fa-ellipsis-v"></i>
+                            </button>
+                        </div>
+                        <div class="widget-content">
+                            <div class="health-metric">
+                                <span class="metric-label">Preeclampsia Risk</span>
+                                <span class="metric-value" style="color: #2e7d32;">Low ✓</span>
+                            </div>
+                            <div class="health-metric">
+                                <span class="metric-label">Gestational Diabetes</span>
+                                <span class="metric-value" style="color: #2e7d32;">Low ✓</span>
+                            </div>
+                            <div class="health-metric">
+                                <span class="metric-label">Anemia Risk</span>
+                                <span class="metric-value" style="color: #2e7d32;">Low ✓</span>
+                            </div>
+                            <div class="health-metric">
+                                <span class="metric-label">Sepsis Risk</span>
+                                <span class="metric-value" style="color: #2e7d32;">Low ✓</span>
+                            </div>
+                            <div class="health-status good">
+                                <span class="status-dot"></span>
+                                Overall Maternal Risk: Low
+                            </div>
+                        </div>
+                        <button class="widget-btn">View Analysis</button>
+                    </div>
+
+                    <div class="widget-card">
+                        <div class="widget-header">
+                            <div class="widget-title">
+                                <div class="widget-icon green"><i class="fas fa-check-circle"></i></div>
+                                Health Recommendations
+                            </div>
+                        </div>
+                        <div class="widget-content">
+                            <div style="display: flex; flex-direction: column; gap: 10px;">
+                                <div style="padding: 10px; background: #e8f5e9; border-radius: 8px; border-left: 4px solid #4caf50;">
+                                    <div style="font-size: 13px; font-weight: 600; color: #2e7d32; margin-bottom: 4px;">✅ Continue prenatal vitamins</div>
+                                    <div style="font-size: 12px; color: var(--text-light);">Essential for fetal development</div>
+                                </div>
+                                <div style="padding: 10px; background: #e3f2fd; border-radius: 8px; border-left: 4px solid #2196f3;">
+                                    <div style="font-size: 13px; font-weight: 600; color: #1976d2; margin-bottom: 4px;">💧 Stay well hydrated</div>
+                                    <div style="font-size: 12px; color: var(--text-light);">Drink 8-10 glasses daily</div>
+                                </div>
+                                <div style="padding: 10px; background: var(--lighter-pink); border-radius: 8px; border-left: 4px solid var(--primary-pink);">
+                                    <div style="font-size: 13px; font-weight: 600; color: var(--primary-pink); margin-bottom: 4px;">🚶 Regular exercise</div>
+                                    <div style="font-size: 12px; color: var(--text-light);">30 mins walking daily</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ============ AI PREDICTIONS PAGE ============
+        function renderAIPredictions(container) {
+            container.innerHTML = `
+                <div class="page-header">
+                    <h1 class="page-title">AI Model Predictions</h1>
+                    <p class="page-subtitle">Advanced AI analysis using 14 machine learning models</p>
+                </div>
+
+                <div class="dashboard-grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
+                    <!-- Model Cards -->
+                    <div class="widget-card" onclick="showDetails('maternal-risk-model', event)" style="cursor: pointer;">
+                        <div class="widget-header">
+                            <div class="widget-title">
+                                <div class="widget-icon pink"><i class="fas fa-heart"></i></div>
+                                Maternal Risk
+                            </div>
+                        </div>
+                        <div class="widget-content">
+                            <div class="health-metric">
+                                <span class="metric-label">Accuracy</span>
+                                <span class="metric-value">96.5%</span>
+                            </div>
+                            <div class="health-metric">
+                                <span class="metric-label">Last Prediction</span>
+                                <span class="metric-value" style="color: #2e7d32;">Low Risk</span>
+                            </div>
+                            <div class="health-metric">
+                                <span class="metric-label">Score</span>
+                                <span class="metric-value">12/100</span>
+                            </div>
+                            <div class="progress-container">
+                                <div class="progress-label">
+                                    <span>Confidence</span>
+                                    <span>96.5%</span>
+                                </div>
+                                <div class="progress-bar-custom">
+                                    <div class="progress-fill" style="width: 96.5%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="widget-btn">View Model</button>
+                    </div>
+
+                    <div class="widget-card" onclick="showDetails('fetal-health-model', event)" style="cursor: pointer;">
+                        <div class="widget-header">
+                            <div class="widget-title">
+                                <div class="widget-icon blue"><i class="fas fa-baby"></i></div>
+                                Fetal Health
+                            </div>
+                        </div>
+                        <div class="widget-content">
+                            <div class="health-metric">
+                                <span class="metric-label">Accuracy</span>
+                                <span class="metric-value">99.0%</span>
+                            </div>
+                            <div class="health-metric">
+                                <span class="metric-label">Last Prediction</span>
+                                <span class="metric-value" style="color: #2e7d32;">Normal</span>
+                            </div>
+                            <div class="health-metric">
+                                <span class="metric-label">Status</span>
+                                <span class="metric-value">✓ Healthy</span>
+                            </div>
+                            <div class="progress-container">
+                                <div class="progress-label">
+                                    <span>Confidence</span>
+                                    <span>99.0%</span>
+                                </div>
+                                <div class="progress-bar-custom">
+                                    <div class="progress-fill" style="width: 99%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="widget-btn">View Model</button>
+                    </div>
+
+                    <div class="widget-card" onclick="showDetails('sepsis-model', event)" style="cursor: pointer;">
+                        <div class="widget-header">
+                            <div class="widget-title">
+                                <div class="widget-icon pink"><i class="fas fa-shield-virus"></i></div>
+                                Sepsis Risk
+                            </div>
+                        </div>
+                        <div class="widget-content">
+                            <div class="health-metric">
+                                <span class="metric-label">Accuracy</span>
+                                <span class="metric-value">96.58%</span>
+                            </div>
+                            <div class="health-metric">
+                                <span class="metric-label">Last Prediction</span>
+                                <span class="metric-value" style="color: #2e7d32;">Low Risk</span>
+                            </div>
+                            <div class="health-metric">
+                                <span class="metric-label">Score</span>
+                                <span class="metric-value">8/100</span>
+                            </div>
+                            <div class="progress-container">
+                                <div class="progress-label">
+                                    <span>Confidence</span>
+                                    <span>96.58%</span>
+                                </div>
+                                <div class="progress-bar-custom">
+                                    <div class="progress-fill" style="width: 96.58%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="widget-btn">View Model</button>
+                    </div>
+
+                    <div class="widget-card" onclick="showDetails('diabetes-model', event)" style="cursor: pointer;">
+                        <div class="widget-header">
+                            <div class="widget-title">
+                                <div class="widget-icon orange"><i class="fas fa-vial"></i></div>
+                                Gestational Diabetes
+                            </div>
+                        </div>
+                        <div class="widget-content">
+                            <div class="health-metric">
+                                <span class="metric-label">Accuracy</span>
+                                <span class="metric-value">95.1%</span>
+                            </div>
+                            <div class="health-metric">
+                                <span class="metric-label">Last Prediction</span>
+                                <span class="metric-value" style="color: #2e7d32;">Low Risk</span>
+                            </div>
+                            <div class="health-metric">
+                                <span class="metric-label">Score</span>
+                                <span class="metric-value">18/100</span>
+                            </div>
+                            <div class="progress-container">
+                                <div class="progress-label">
+                                    <span>Confidence</span>
+                                    <span>95.1%</span>
+                                </div>
+                                <div class="progress-bar-custom">
+                                    <div class="progress-fill" style="width: 95.1%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="widget-btn">View Model</button>
+                    </div>
+
+                    <div class="widget-card" onclick="showDetails('preeclampsia-model', event)" style="cursor: pointer;">
+                        <div class="widget-header">
+                            <div class="widget-title">
+                                <div class="widget-icon pink"><i class="fas fa-blood-pressure"></i></div>
+                                Preeclampsia Risk
+                            </div>
+                        </div>
+                        <div class="widget-content">
+                            <div class="health-metric">
+                                <span class="metric-label">Accuracy</span>
+                                <span class="metric-value">99.3%</span>
+                            </div>
+                            <div class="health-metric">
+                                <span class="metric-label">Last Prediction</span>
+                                <span class="metric-value" style="color: #2e7d32;">Low Risk</span>
+                            </div>
+                            <div class="health-metric">
+                                <span class="metric-label">Score</span>
+                                <span class="metric-value">11/100</span>
+                            </div>
+                            <div class="progress-container">
+                                <div class="progress-label">
+                                    <span>Confidence</span>
+                                    <span>99.3%</span>
+                                </div>
+                                <div class="progress-bar-custom">
+                                    <div class="progress-fill" style="width: 99.3%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="widget-btn">View Model</button>
+                    </div>
+
+                    <div class="widget-card" onclick="showDetails('anemia-model', event)" style="cursor: pointer;">
+                        <div class="widget-header">
+                            <div class="widget-title">
+                                <div class="widget-icon purple"><i class="fas fa-droplet"></i></div>
+                                Maternal Anemia
+                            </div>
+                        </div>
+                        <div class="widget-content">
+                            <div class="health-metric">
+                                <span class="metric-label">Accuracy</span>
+                                <span class="metric-value">94.7%</span>
+                            </div>
+                            <div class="health-metric">
+                                <span class="metric-label">Last Prediction</span>
+                                <span class="metric-value" style="color: #2e7d32;">Normal</span>
+                            </div>
+                            <div class="health-metric">
+                                <span class="metric-label">Hemoglobin</span>
+                                <span class="metric-value">11.5 g/dL</span>
+                            </div>
+                            <div class="progress-container">
+                                <div class="progress-label">
+                                    <span>Confidence</span>
+                                    <span>94.7%</span>
+                                </div>
+                                <div class="progress-bar-custom">
+                                    <div class="progress-fill" style="width: 94.7%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="widget-btn">View Model</button>
+                    </div>
+
+                    <div class="widget-card" onclick="showDetails('neonatal-model', event)" style="cursor: pointer;">
+                        <div class="widget-header">
+                            <div class="widget-title">
+                                <div class="widget-icon blue"><i class="fas fa-baby"></i></div>
+                                Neonatal Health
+                            </div>
+                        </div>
+                        <div class="widget-content">
+                            <div class="health-metric">
+                                <span class="metric-label">Accuracy</span>
+                                <span class="metric-value">93.2%</span>
+                            </div>
+                            <div class="health-metric">
+                                <span class="metric-label">Last Prediction</span>
+                                <span class="metric-value" style="color: #2e7d32;">Low Risk</span>
+                            </div>
+                            <div class="health-metric">
+                                <span class="metric-label">Score</span>
+                                <span class="metric-value">14/100</span>
+                            </div>
+                            <div class="progress-container">
+                                <div class="progress-label">
+                                    <span>Confidence</span>
+                                    <span>93.2%</span>
+                                </div>
+                                <div class="progress-bar-custom">
+                                    <div class="progress-fill" style="width: 93.2%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="widget-btn">View Model</button>
+                    </div>
+
+                    <div class="widget-card" onclick="showDetails('jaundice-model', event)" style="cursor: pointer;">
+                        <div class="widget-header">
+                            <div class="widget-title">
+                                <div class="widget-icon orange"><i class="fas fa-sun"></i></div>
+                                Neonatal Jaundice
+                            </div>
+                        </div>
+                        <div class="widget-content">
+                            <div class="health-metric">
+                                <span class="metric-label">Accuracy</span>
+                                <span class="metric-value">90.5%</span>
+                            </div>
+                            <div class="health-metric">
+                                <span class="metric-label">Last Prediction</span>
+                                <span class="metric-value" style="color: #2e7d32;">Low Risk</span>
+                            </div>
+                            <div class="health-metric">
+                                <span class="metric-label">Score</span>
+                                <span class="metric-value">7/100</span>
+                            </div>
+                            <div class="progress-container">
+                                <div class="progress-label">
+                                    <span>Confidence</span>
+                                    <span>90.5%</span>
+                                </div>
+                                <div class="progress-bar-custom">
+                                    <div class="progress-fill" style="width: 90.5%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="widget-btn">View Model</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ============ BABY AI PREDICTIONS ============
+        function renderBabyAI(container) {
+            container.innerHTML = `
+                <div class="page-header">
+                    <h1 class="page-title">Baby Ultrasound Predictions</h1>
+                    <p class="page-subtitle">AI-powered ultrasound image analysis</p>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="widget-card" onclick="showDetails('ultrasound-upload', event)">
+                        <div class="widget-header">
+                            <div class="widget-title">
+                                <div class="widget-icon blue"><i class="fas fa-cloud-upload-alt"></i></div>
+                                Upload Ultrasound
+                            </div>
+                        </div>
+                        <div class="widget-content">
+                            <div style="border: 2px dashed var(--primary-pink); border-radius: 10px; padding: 30px; text-align: center; cursor: pointer; background: var(--lighter-pink);">
+                                <i class="fas fa-image" style="font-size: 32px; color: var(--primary-pink); margin-bottom: 10px; display: block;"></i>
+                                <p style="color: var(--text-dark); margin: 0; font-size: 13px; font-weight: 600;">Click or drag ultrasound image</p>
+                                <p style="color: var(--text-light); margin: 5px 0 0 0; font-size: 12px;">Supports: JPG, PNG, DICOM</p>
+                            </div>
+                        </div>
+                        <button class="widget-btn">Browse Files</button>
+                    </div>
+
+                    <div class="widget-card" onclick="showDetails('anomaly-detection', event)">
+                        <div class="widget-header">
+                            <div class="widget-title">
+                                <div class="widget-icon pink"><i class="fas fa-search"></i></div>
+                                Anomaly Detection
+                            </div>
+                        </div>
+                        <div class="widget-content">
+                            <div class="health-metric">
+                                <span class="metric-label">Model Accuracy</span>
+                                <span class="metric-value">96.1%</span>
+                            </div>
+                            <div class="health-metric">
+                                <span class="metric-label">Last Analysis</span>
+                                <span class="metric-value" style="color: #2e7d32;">No Anomalies</span>
+                            </div>
+                            <div class="health-metric">
+                                <span class="metric-label">Confidence</span>
+                                <span class="metric-value">96.1%</span>
+                            </div>
+                            <div style="padding: 10px; background: #e8f5e9; border-radius: 8px; margin-top: 12px;">
+                                <div style="font-size: 12px; color: #2e7d32; font-weight: 600;">✅ Normal Development</div>
+                                <div style="font-size: 11px; color: var(--text-light); margin-top: 4px;">No structural abnormalities detected</div>
+                            </div>
+                        </div>
+                        <button class="widget-btn">View Report</button>
+                    </div>
+
+                    <div class="widget-card" onclick="showDetails('disease-detection', event)">
+                        <div class="widget-header">
+                            <div class="widget-title">
+                                <div class="widget-icon orange"><i class="fas fa-diagnoses"></i></div>
+                                Disease Detection
+                            </div>
+                        </div>
+                        <div class="widget-content">
+                            <div class="health-metric">
+                                <span class="metric-label">Model Accuracy</span>
+                                <span class="metric-value">98.5%</span>
+                            </div>
+                            <div class="health-metric">
+                                <span class="metric-label">Last Analysis</span>
+                                <span class="metric-value" style="color: #2e7d32;">None Detected</span>
+                            </div>
+                            <div class="health-metric">
+                                <span class="metric-label">Confidence</span>
+                                <span class="metric-value">98.5%</span>
+                            </div>
+                            <div style="padding: 10px; background: #e8f5e9; border-radius: 8px; margin-top: 12px;">
+                                <div style="font-size: 12px; color: #2e7d32; font-weight: 600;">✅ Healthy</div>
+                                <div style="font-size: 11px; color: var(--text-light); margin-top: 4px;">No pathological findings</div>
+                            </div>
+                        </div>
+                        <button class="widget-btn">View Report</button>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid" style="margin-top: 30px;">
+                    <div class="widget-card" style="grid-column: 1 / -1;">
+                        <div class="widget-header">
+                            <div class="widget-title">
+                                <div class="widget-icon green"><i class="fas fa-history"></i></div>
+                                Recent Ultrasounds
+                            </div>
+                        </div>
+                        <div class="widget-content">
+                            <div style="display: grid; gap: 15px;">
+                                <div style="padding: 12px; border: 1px solid var(--border-color); border-radius: 8px; display: flex; gap: 12px; cursor: pointer;" onclick="showDetails('ultrasound-detail', event)">
+                                    <div style="width: 80px; height: 80px; background: var(--light-gray); border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                                        <i class="fas fa-image" style="font-size: 40px; color: var(--primary-pink);"></i>
+                                    </div>
+                                    <div style="flex: 1;">
+                                        <div style="font-weight: 600; color: var(--text-dark);">Week 28 Ultrasound</div>
+                                        <div style="font-size: 12px; color: var(--text-light); margin: 4px 0;">Dec 10, 2024 • 2:30 PM</div>
+                                        <div style="display: flex; gap: 8px; margin-top: 8px;">
+                                            <span style="font-size: 11px; padding: 4px 8px; background: #e8f5e9; color: #2e7d32; border-radius: 4px; font-weight: 600;">No Anomalies</span>
+                                            <span style="font-size: 11px; padding: 4px 8px; background: #e8f5e9; color: #2e7d32; border-radius: 4px; font-weight: 600;">Normal Growth</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div style="padding: 12px; border: 1px solid var(--border-color); border-radius: 8px; display: flex; gap: 12px; cursor: pointer;" onclick="showDetails('ultrasound-detail', event)">
+                                    <div style="width: 80px; height: 80px; background: var(--light-gray); border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                                        <i class="fas fa-image" style="font-size: 40px; color: var(--primary-pink);"></i>
+                                    </div>
+                                    <div style="flex: 1;">
+                                        <div style="font-weight: 600; color: var(--text-dark);">Week 24 Ultrasound</div>
+                                        <div style="font-size: 12px; color: var(--text-light); margin: 4px 0;">Nov 12, 2024 • 10:15 AM</div>
+                                        <div style="display: flex; gap: 8px; margin-top: 8px;">
+                                            <span style="font-size: 11px; padding: 4px 8px; background: #e8f5e9; color: #2e7d32; border-radius: 4px; font-weight: 600;">Normal</span>
+                                            <span style="font-size: 11px; padding: 4px 8px; background: #e8f5e9; color: #2e7d32; border-radius: 4px; font-weight: 600;">On Track</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ============ COMMUNITY PAGE ============
+        function renderCommunity(container) {
+            container.innerHTML = `
+                <div class="page-header">
+                    <h1 class="page-title">Community Feed</h1>
+                    <p class="page-subtitle">Connect with other mothers and share experiences</p>
+                </div>
+
+                <div style="display: grid; gap: 20px;">
+                    <!-- Create Post -->
+                    <div class="widget-card">
+                        <div class="widget-content" style="display: flex; gap: 12px; align-items: flex-start;">
+                            <div class="profile-avatar" style="width: 40px; height: 40px;">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div style="flex: 1;">
+                                <input type="text" placeholder="Share your pregnancy journey..." style="width: 100%; padding: 10px 12px; border: 1px solid var(--border-color); border-radius: 8px; font-size: 13px; outline: none;">
+                                <div style="display: flex; gap: 8px; margin-top: 10px;">
+                                    <button style="padding: 8px 12px; background: none; border: 1px solid var(--border-color); border-radius: 6px; cursor: pointer; font-size: 13px;">
+                                        <i class="fas fa-image"></i> Photo
+                                    </button>
+                                    <button style="padding: 8px 12px; background: linear-gradient(135deg, var(--primary-pink) 0%, #ff8fb3 100%); color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 600;">
+                                        Post
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Posts -->
+                    <div class="widget-card" onclick="showDetails('community-post', event)" style="cursor: pointer;">
+                        <div style="display: flex; gap: 12px; margin-bottom: 15px;">
+                            <div class="profile-avatar" style="width: 40px; height: 40px;">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div style="flex: 1;">
+                                <div style="font-weight: 600; color: var(--text-dark);">Jessica Martinez</div>
+                                <div style="font-size: 12px; color: var(--text-light);">28 weeks pregnant • 2 days ago</div>
+                            </div>
+                        </div>
+                        <div style="padding: 12px; background: var(--lighter-pink); border-radius: 8px; margin-bottom: 12px;">
+                            <p style="margin: 0; color: var(--text-dark); font-size: 13px;">Just had my second trimester checkup! Baby is growing perfectly 👶💕 The doctor says everything looks great. Feeling so grateful!</p>
+                        </div>
+                        <div style="display: flex; gap: 15px; color: var(--text-light); font-size: 12px;">
+                            <span style="cursor: pointer;">👍 24 Likes</span>
+                            <span style="cursor: pointer;">💬 8 Comments</span>
+                            <span style="cursor: pointer;">❤️ 12 Shares</span>
+                        </div>
+                    </div>
+
+                    <div class="widget-card" onclick="showDetails('community-post', event)" style="cursor: pointer;">
+                        <div style="display: flex; gap: 12px; margin-bottom: 15px;">
+                            <div class="profile-avatar" style="width: 40px; height: 40px;">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div style="flex: 1;">
+                                <div style="font-weight: 600; color: var(--text-dark);">Sarah Chen</div>
+                                <div style="font-size: 12px; color: var(--text-light);">30 weeks pregnant • 1 day ago</div>
+                            </div>
+                        </div>
+                        <div style="padding: 12px; background: var(--lighter-pink); border-radius: 8px; margin-bottom: 12px;">
+                            <p style="margin: 0; color: var(--text-dark); font-size: 13px;">Does anyone have tips for dealing with back pain during pregnancy? I'm starting to feel it more as I get bigger. Would appreciate any suggestions! 🙏</p>
+                        </div>
+                        <div style="display: flex; gap: 15px; color: var(--text-light); font-size: 12px;">
+                            <span style="cursor: pointer;">👍 15 Likes</span>
+                            <span style="cursor: pointer;">💬 23 Comments</span>
+                            <span style="cursor: pointer;">❤️ 5 Shares</span>
+                        </div>
+                    </div>
+
+                    <div class="widget-card" onclick="showDetails('community-post', event)" style="cursor: pointer;">
+                        <div style="display: flex; gap: 12px; margin-bottom: 15px;">
+                            <div class="profile-avatar" style="width: 40px; height: 40px;">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div style="flex: 1;">
+                                <div style="font-weight: 600; color: var(--text-dark);">Amanda Lopez</div>
+                                <div style="font-size: 12px; color: var(--text-light);">26 weeks pregnant • 3 days ago</div>
+                            </div>
+                        </div>
+                        <div style="padding: 12px; background: var(--lighter-pink); border-radius: 8px; margin-bottom: 12px;">
+                            <p style="margin: 0; color: var(--text-dark); font-size: 13px;">Excited to share that I found out I'm having a GIRL! 👧🎀 Already thinking about all the cute outfits. Due date is in 3 months. Can't wait to meet my little princess!</p>
+                        </div>
+                        <div style="display: flex; gap: 15px; color: var(--text-light); font-size: 12px;">
+                            <span style="cursor: pointer;">👍 42 Likes</span>
+                            <span style="cursor: pointer;">💬 15 Comments</span>
+                            <span style="cursor: pointer;">❤️ 28 Shares</span>
+                        </div>
+                    </div>
+
+                    <div class="widget-card" onclick="showDetails('community-post', event)" style="cursor: pointer;">
+                        <div style="display: flex; gap: 12px; margin-bottom: 15px;">
+                            <div class="profile-avatar" style="width: 40px; height: 40px;">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div style="flex: 1;">
+                                <div style="font-weight: 600; color: var(--text-dark);">Emma Thompson</div>
+                                <div style="font-size: 12px; color: var(--text-light);">32 weeks pregnant • 4 days ago</div>
+                            </div>
+                        </div>
+                        <div style="padding: 12px; background: var(--lighter-pink); border-radius: 8px; margin-bottom: 12px;">
+                            <p style="margin: 0; color: var(--text-dark); font-size: 13px;">My top pregnancy nutrition tips:
+                            1. Eat plenty of iron-rich foods 🥬
+                            2. Don't skip on calcium 🥛
+                            3. Stay hydrated throughout the day 💧
+                            4. Take prenatal vitamins ✅
+                            Hope this helps everyone!</p>
+                        </div>
+                        <div style="display: flex; gap: 15px; color: var(--text-light); font-size: 12px;">
+                            <span style="cursor: pointer;">👍 58 Likes</span>
+                            <span style="cursor: pointer;">💬 32 Comments</span>
+                            <span style="cursor: pointer;">❤️ 45 Shares</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ============ OTHER PAGES (BASIC TEMPLATES) ============
+        function renderNutrition(container) {
+            renderNutritionPage(container);
+        }
+
+        function renderMental(container) {
+            renderMentalWellnessPage(container);
+        }
+
+        function renderBabyGrowth(container) {
+            renderBabyGrowthPage(container);
+        }
+
+        function renderNeonatal(container) {
+            renderNeonatalHealthPage(container);
+        }
+
+        function renderVaccination(container) {
+            renderVaccinationPage(container);
+        }
+
+        function renderWatchInsights(container) {
+            renderWatchInsightsPage(container);
+        }
+
+        function renderAppointments(container) {
+            renderAppointmentsPage(container);
+        }
+
+        function renderSupportGroups(container) {
+            renderSupportGroupsPage(container);
+        }
+
+        function renderSOS(container) {
+            renderSOSPage(container);
+        }
+
+        function renderSettings(container) {
+            container.innerHTML = `
+                <div class="page-header">
+                    <h1 class="page-title">Settings & Preferences</h1>
+                    <p class="page-subtitle">Customize your app experience</p>
+                </div>
+
+                <div class="dashboard-grid">
+                    <!-- Account Settings -->
+                    <div class="widget-card" style="grid-column: 1 / -1;">
+                        <div class="widget-header">
+                            <div class="widget-title">
+                                <div class="widget-icon pink"><i class="fas fa-user-circle"></i></div>
+                                Account Settings
+                            </div>
+                        </div>
+                        <div class="widget-content">
+                            <div style="display: grid; gap: 15px;">
+                                <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px; background: var(--lighter-pink); border-radius: 8px;">
+                                    <div>
+                                        <div style="font-weight: 600; color: var(--text-dark);">Email Address</div>
+                                        <div style="font-size: 12px; color: var(--text-light); margin-top: 4px;">sarah.johnson@email.com</div>
+                                    </div>
+                                    <button style="background: var(--primary-pink); color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600;">Edit</button>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px; background: #e3f2fd; border-radius: 8px;">
+                                    <div>
+                                        <div style="font-weight: 600; color: var(--text-dark);">Phone Number</div>
+                                        <div style="font-size: 12px; color: var(--text-light); margin-top: 4px;">+1 (555) 123-4567</div>
+                                    </div>
+                                    <button style="background: #2196f3; color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600;">Edit</button>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px; background: #e8f5e9; border-radius: 8px;">
+                                    <div>
+                                        <div style="font-weight: 600; color: var(--text-dark);">Password</div>
+                                        <div style="font-size: 12px; color: var(--text-light); margin-top: 4px;">Last changed 3 months ago</div>
+                                    </div>
+                                    <button style="background: #4caf50; color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600;">Change</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Notification Settings -->
+                    <div class="widget-card" style="grid-column: 1 / -1;">
+                        <div class="widget-header">
+                            <div class="widget-title">
+                                <div class="widget-icon blue"><i class="fas fa-bell"></i></div>
+                                Notification Preferences
+                            </div>
+                        </div>
+                        <div class="widget-content">
+                            <div style="display: grid; gap: 12px;">
+                                <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px;">
+                                    <div>
+                                        <div style="font-weight: 600; color: var(--text-dark);">Health Reminders</div>
+                                        <div style="font-size: 12px; color: var(--text-light);">Get notified for appointments and check-ups</div>
+                                    </div>
+                                    <label style="display: flex; align-items: center; cursor: pointer;">
+                                        <input type="checkbox" checked style="width: 18px; height: 18px; cursor: pointer;">
+                                    </label>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px;">
+                                    <div>
+                                        <div style="font-weight: 600; color: var(--text-dark);">Nutrition Tips</div>
+                                        <div style="font-size: 12px; color: var(--text-light);">Daily nutrition and wellness suggestions</div>
+                                    </div>
+                                    <label style="display: flex; align-items: center; cursor: pointer;">
+                                        <input type="checkbox" checked style="width: 18px; height: 18px; cursor: pointer;">
+                                    </label>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px;">
+                                    <div>
+                                        <div style="font-weight: 600; color: var(--text-dark);">Mental Wellness</div>
+                                        <div style="font-size: 12px; color: var(--text-light);">Mindfulness and mental health resources</div>
+                                    </div>
+                                    <label style="display: flex; align-items: center; cursor: pointer;">
+                                        <input type="checkbox" checked style="width: 18px; height: 18px; cursor: pointer;">
+                                    </label>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px;">
+                                    <div>
+                                        <div style="font-weight: 600; color: var(--text-dark);">Community Updates</div>
+                                        <div style="font-size: 12px; color: var(--text-light);">News from the community feed</div>
+                                    </div>
+                                    <label style="display: flex; align-items: center; cursor: pointer;">
+                                        <input type="checkbox" style="width: 18px; height: 18px; cursor: pointer;">
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Privacy & Data -->
+                    <div class="widget-card" style="grid-column: 1 / -1;">
+                        <div class="widget-header">
+                            <div class="widget-title">
+                                <div class="widget-icon green"><i class="fas fa-lock"></i></div>
+                                Privacy & Data
+                            </div>
+                        </div>
+                        <div class="widget-content">
+                            <div style="display: grid; gap: 12px;">
+                                <div style="padding: 12px; background: var(--lighter-pink); border-radius: 8px;">
+                                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                                        <div style="font-weight: 600; color: var(--text-dark);">Data Privacy</div>
+                                        <button style="background: var(--primary-pink); color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 11px;">View Policy</button>
+                                    </div>
+                                    <div style="font-size: 12px; color: var(--text-light);">Your health data is encrypted and secure</div>
+                                </div>
+                                <div style="padding: 12px; background: #e3f2fd; border-radius: 8px;">
+                                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                                        <div style="font-weight: 600; color: var(--text-dark);">Data Export</div>
+                                        <button style="background: #2196f3; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 11px;">Export Data</button>
+                                    </div>
+                                    <div style="font-size: 12px; color: var(--text-light);">Download your health records in PDF format</div>
+                                </div>
+                                <div style="padding: 12px; background: #e8f5e9; border-radius: 8px;">
+                                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                                        <div style="font-weight: 600; color: var(--text-dark);">Clear Cache</div>
+                                        <button style="background: #4caf50; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 11px;">Clear</button>
+                                    </div>
+                                    <div style="font-size: 12px; color: var(--text-light);">Remove stored app data and cache files</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Theme & Display -->
+                    <div class="widget-card">
+                        <div class="widget-header">
+                            <div class="widget-title">
+                                <div class="widget-icon" style="background: linear-gradient(135deg, var(--primary-pink) 0%, #ff8fb3 100%); color: white;"><i class="fas fa-palette"></i></div>
+                                Theme
+                            </div>
+                        </div>
+                        <div class="widget-content">
+                            <div style="display: grid; gap: 10px;">
+                                <div style="padding: 10px; background: var(--lighter-pink); border-radius: 6px; text-align: center; cursor: pointer; border: 2px solid var(--primary-pink);">
+                                    <div style="font-weight: 600; font-size: 13px; color: var(--primary-pink);">🌸 Pink Theme (Active)</div>
+                                </div>
+                                <div style="padding: 10px; background: #f0f0f0; border-radius: 6px; text-align: center; cursor: pointer; border: 2px solid transparent;">
+                                    <div style="font-weight: 600; font-size: 13px; color: var(--text-dark);">🌙 Dark Mode</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Language -->
+                    <div class="widget-card">
+                        <div class="widget-header">
+                            <div class="widget-title">
+                                <div class="widget-icon orange"><i class="fas fa-globe"></i></div>
+                                Language & Region
+                            </div>
+                        </div>
+                        <div class="widget-content">
+                            <div style="display: grid; gap: 10px;">
+                                <div>
+                                    <label style="display: block; font-size: 12px; font-weight: 600; color: var(--text-dark); margin-bottom: 6px;">Language</label>
+                                    <select style="width: 100%; padding: 8px; border: 1px solid var(--border-color); border-radius: 6px; font-size: 13px; background: white;">
+                                        <option selected>English</option>
+                                        <option>Español</option>
+                                        <option>Français</option>
+                                        <option>Deutsch</option>
+                                        <option>中文</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label style="display: block; font-size: 12px; font-weight: 600; color: var(--text-dark); margin-bottom: 6px;">Time Zone</label>
+                                    <select style="width: 100%; padding: 8px; border: 1px solid var(--border-color); border-radius: 6px; font-size: 13px; background: white;">
+                                        <option selected>UTC-5 (Eastern Time)</option>
+                                        <option>UTC-6 (Central Time)</option>
+                                        <option>UTC-7 (Mountain Time)</option>
+                                        <option>UTC-8 (Pacific Time)</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Help & Support -->
+                    <div class="widget-card">
+                        <div class="widget-header">
+                            <div class="widget-title">
+                                <div class="widget-icon" style="background: #9c27b0; color: white;"><i class="fas fa-question-circle"></i></div>
+                                Help & Support
+                            </div>
+                        </div>
+                        <div class="widget-content">
+                            <div style="display: grid; gap: 10px;">
+                                <button style="padding: 10px; background: var(--lighter-pink); border: none; border-radius: 6px; color: var(--primary-pink); font-weight: 600; cursor: pointer; font-size: 13px;">📚 View Help Center</button>
+                                <button style="padding: 10px; background: #e3f2fd; border: none; border-radius: 6px; color: #2196f3; font-weight: 600; cursor: pointer; font-size: 13px;">💬 Contact Support</button>
+                                <button style="padding: 10px; background: #f3e5f5; border: none; border-radius: 6px; color: #9c27b0; font-weight: 600; cursor: pointer; font-size: 13px;">⭐ Rate the App</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Danger Zone -->
+                    <div class="widget-card" style="grid-column: 1 / -1;">
+                        <div class="widget-header">
+                            <div class="widget-title">
+                                <div class="widget-icon" style="background: #f44336; color: white;"><i class="fas fa-exclamation-triangle"></i></div>
+                                Danger Zone
+                            </div>
+                        </div>
+                        <div class="widget-content">
+                            <div style="display: grid; gap: 10px;">
+                                <div style="padding: 12px; background: #ffebee; border-radius: 8px; display: flex; justify-content: space-between; align-items: center;">
+                                    <div>
+                                        <div style="font-weight: 600; color: #c62828;">Delete Account</div>
+                                        <div style="font-size: 12px; color: #d32f2f; margin-top: 4px;">Permanently delete your account and all data</div>
+                                    </div>
+                                    <button style="background: #f44336; color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600;">Delete</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderHealthHistory(container) {
+            container.innerHTML = `
+                <div class="page-header">
+                    <h1 class="page-title">Health Timeline</h1>
+                    <p class="page-subtitle">Your complete health history</p>
+                </div>
+                <div class="dashboard-grid">
+                    <div class="widget-card"><div class="widget-content"><p>Health timeline coming soon.</p></div></div>
+                </div>
+            `;
+        }
+
+        function renderSupport(container) {
+            container.innerHTML = `
+                <div class="page-header">
+                    <h1 class="page-title">Support Groups</h1>
+                    <p class="page-subtitle">Connect with support communities</p>
+                </div>
+                <div class="dashboard-grid">
+                    <div class="widget-card"><div class="widget-content"><p>Support groups coming soon.</p></div></div>
+                </div>
+            `;
+        }
+
+        // ============ DETAILS MODAL CONTENT ============
+        function showDetails(type, event) {
+            event?.stopPropagation();
+            
+            let title = '';
+            let content = '';
+
+            switch(type) {
+                case 'mothers-health':
+                    title = 'Mother\'s Health Report';
+                    content = `
+                        <div class="health-metric">
+                            <span class="metric-label">Blood Pressure</span>
+                            <span class="metric-value">120/80 mmHg</span>
+                        </div>
+                        <div class="health-metric">
+                            <span class="metric-label">Heart Rate</span>
+                            <span class="metric-value">72 bpm</span>
+                        </div>
+                        <div class="health-metric">
+                            <span class="metric-label">Weight</span>
+                            <span class="metric-value">68 kg</span>
+                        </div>
+                        <div class="health-metric">
+                            <span class="metric-label">Blood Sugar</span>
+                            <span class="metric-value">95 mg/dL</span>
+                        </div>
+                        <div style="margin-top: 20px; padding: 15px; background: #e8f5e9; border-radius: 8px;">
+                            <strong style="color: #2e7d32;">✅ All vitals are within healthy ranges</strong>
+                            <p style="margin: 8px 0 0 0; color: var(--text-dark); font-size: 13px;">Continue current lifestyle and regular check-ups.</p>
+                        </div>
+                    `;
+                    break;
+
+                case 'baby-health':
+                    title = 'Baby\'s Health Status';
+                    content = `
+                        <div class="health-metric">
+                            <span class="metric-label">Gestational Age</span>
+                            <span class="metric-value">28 weeks</span>
+                        </div>
+                        <div class="health-metric">
+                            <span class="metric-label">Baby Weight</span>
+                            <span class="metric-value">1200 grams</span>
+                        </div>
+                        <div class="health-metric">
+                            <span class="metric-label">Heart Rate</span>
+                            <span class="metric-value">145 bpm</span>
+                        </div>
+                        <div class="health-metric">
+                            <span class="metric-label">Movement</span>
+                            <span class="metric-value">Active</span>
+                        </div>
+                        <div style="margin-top: 20px; padding: 15px; background: #e8f5e9; border-radius: 8px;">
+                            <strong style="color: #2e7d32;">✅ Baby Development is Normal</strong>
+                            <p style="margin: 8px 0 0 0; color: var(--text-dark); font-size: 13px;">Baby is growing at a healthy rate and all vital signs are good!</p>
+                        </div>
+                    `;
+                    break;
+
+                case 'ai-assessment':
+                    title = 'AI Risk Assessment';
+                    content = `
+                        <div class="health-metric">
+                            <span class="metric-label">Pregnancy Risk</span>
+                            <span class="metric-value" style="color: #2e7d32;">Low ✓</span>
+                        </div>
+                        <div class="health-metric">
+                            <span class="metric-label">Maternal Risk</span>
+                            <span class="metric-value" style="color: #2e7d32;">Low ✓</span>
+                        </div>
+                        <div class="health-metric">
+                            <span class="metric-label">Sepsis Risk</span>
+                            <span class="metric-value" style="color: #2e7d32;">Low ✓</span>
+                        </div>
+                        <div class="health-metric">
+                            <span class="metric-label">Fetal Health</span>
+                            <span class="metric-value" style="color: #2e7d32;">Normal ✓</span>
+                        </div>
+                        <div class="health-metric">
+                            <span class="metric-label">Models Analyzed</span>
+                            <span class="metric-value">14 / 14</span>
+                        </div>
+                        <div style="margin-top: 20px; padding: 15px; background: #e8f5e9; border-radius: 8px;">
+                            <strong style="color: #2e7d32;">Overall Health: EXCELLENT</strong>
+                            <p style="margin: 8px 0 0 0; color: var(--text-dark); font-size: 13px;">All 14 AI models indicate low risk across all categories.</p>
+                        </div>
+                    `;
+                    break;
+
+                case 'community-post':
+                    title = 'Community Discussion';
+                    content = `
+                        <div style="display: flex; gap: 12px; margin-bottom: 15px;">
+                            <div class="profile-avatar" style="width: 40px; height: 40px;">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div>
+                                <div style="font-weight: 600; color: var(--text-dark);">Jessica Martinez</div>
+                                <div style="font-size: 12px; color: var(--text-light);">28 weeks pregnant • 2 days ago</div>
+                            </div>
+                        </div>
+                        <div style="padding: 12px; background: var(--lighter-pink); border-radius: 8px; margin-bottom: 15px;">
+                            <p style="margin: 0; color: var(--text-dark); font-size: 13px;">Just had my second trimester checkup! Baby is growing perfectly 👶💕 The doctor says everything looks great. Feeling so grateful!</p>
+                        </div>
+                        <div style="display: flex; gap: 15px; color: var(--text-light); font-size: 12px; padding-top: 12px; border-top: 1px solid var(--border-color);">
+                            <button style="background: none; border: none; color: var(--text-light); cursor: pointer; font-size: 12px;">👍 24 Likes</button>
+                            <button style="background: none; border: none; color: var(--text-light); cursor: pointer; font-size: 12px;">💬 8 Comments</button>
+                            <button style="background: none; border: none; color: var(--text-light); cursor: pointer; font-size: 12px;">❤️ 12 Shares</button>
+                        </div>
+                    `;
+                    break;
+
+                default:
+                    title = 'Details';
+                    content = '<p>Details coming soon...</p>';
+            }
+
+            openModal(title, content);
+        }
+
+        // ============ UTILITY FUNCTIONS ============
+        function logout() {
+            UmbilicaApp.db.logoutUser();
+            window.location.href = 'auth.html';
+        }
+
+        // ============ INITIALIZE ============
+        document.addEventListener('DOMContentLoaded', () => {
+            updateProfileInfo();
+            renderPage('dashboard');
+            console.log('✅ UMBILICA Complete App Loaded');
+        });
+    </script>
+</body>
+</html>
