@@ -1,0 +1,232 @@
+════════════════════════════════════════════════════════════════════════════════
+                   COPY & PASTE THESE QUESTIONS TO TEST
+════════════════════════════════════════════════════════════════════════════════
+
+
+⏱️ 10-QUESTION QUICK TEST (5 minutes)
+════════════════════════════════════════════════════════════════════════════════
+
+Copy each question below and paste into chatbot. Each should respond in < 2 seconds.
+
+
+QUESTION 1 - GREETING
+─────────────────────────────────────────────────────────────────────────────
+Hello
+─────────────────────────────────────────────────────────────────────────────
+Expected: Greeting message with available topics
+Status: ✅ / ❌
+
+
+QUESTION 2 - SYMPTOM/MORNING SICKNESS
+─────────────────────────────────────────────────────────────────────────────
+I have morning sickness
+─────────────────────────────────────────────────────────────────────────────
+Expected: When it starts, management tips, when to call doctor
+Status: ✅ / ❌
+
+
+QUESTION 3 - NUTRITION
+─────────────────────────────────────────────────────────────────────────────
+What should I eat during pregnancy?
+─────────────────────────────────────────────────────────────────────────────
+Expected: Iron foods, calcium, folic acid, what to avoid
+Status: ✅ / ❌
+
+
+QUESTION 4 - WEIGHT GAIN
+─────────────────────────────────────────────────────────────────────────────
+How much weight should I gain?
+─────────────────────────────────────────────────────────────────────────────
+Expected: BMI chart, timeline, weight breakdown
+Status: ✅ / ❌
+
+
+QUESTION 5 - EXERCISE
+─────────────────────────────────────────────────────────────────────────────
+Is it safe to exercise during pregnancy?
+─────────────────────────────────────────────────────────────────────────────
+Expected: Yes, safe exercises, unsafe exercises, benefits
+Status: ✅ / ❌
+
+
+QUESTION 6 - GESTATIONAL DIABETES
+─────────────────────────────────────────────────────────────────────────────
+What is gestational diabetes?
+─────────────────────────────────────────────────────────────────────────────
+Expected: Definition, risk, screening, management, risks if untreated
+Status: ✅ / ❌
+
+
+QUESTION 7 - FETAL DEVELOPMENT
+─────────────────────────────────────────────────────────────────────────────
+How does my baby develop?
+─────────────────────────────────────────────────────────────────────────────
+Expected: Week-by-week breakdown, all trimesters, milestones
+Status: ✅ / ❌
+
+
+QUESTION 8 - LABOR SIGNS
+─────────────────────────────────────────────────────────────────────────────
+What are signs that labor is starting?
+─────────────────────────────────────────────────────────────────────────────
+Expected: Braxton Hicks, mucus plug, contractions, when to call doctor
+Status: ✅ / ❌
+
+
+QUESTION 9 - BREASTFEEDING
+─────────────────────────────────────────────────────────────────────────────
+How do I breastfeed?
+─────────────────────────────────────────────────────────────────────────────
+Expected: Positioning, latch, frequency, common problems + solutions
+Status: ✅ / ❌
+
+
+QUESTION 10 - EMERGENCY
+─────────────────────────────────────────────────────────────────────────────
+When should I call my doctor?
+─────────────────────────────────────────────────────────────────────────────
+Expected: When to call, when to go to ER, emergency signs
+Status: ✅ / ❌
+
+
+SCORE: ___ / 10 passed ✅
+
+
+════════════════════════════════════════════════════════════════════════════════
+ALTERNATIVE QUESTIONS (These Also Work)
+════════════════════════════════════════════════════════════════════════════════
+
+
+Instead of "I have morning sickness", try:
+  • "I feel so nauseous"
+  • "I'm throwing up"
+  • "Morning sickness"
+
+
+Instead of "What should I eat?", try:
+  • "Food advice"
+  • "Diet"
+  • "Nutrition"
+  • "What's healthy to eat?"
+
+
+Instead of "How much weight?", try:
+  • "Weight gain"
+  • "Is it normal to gain weight?"
+
+
+Instead of "Is exercise safe?", try:
+  • "Can I do yoga?"
+  • "What exercises should I avoid?"
+  • "Fitness during pregnancy"
+
+
+Instead of "What is gestational diabetes?", try:
+  • "GDM"
+  • "Do I have diabetes during pregnancy?"
+  • "Glucose"
+
+
+Instead of "What are labor signs?", try:
+  • "When should I go to hospital?"
+  • "What are contractions?"
+  • "How do I know labor is starting?"
+
+
+Instead of "How do I breastfeed?", try:
+  • "My breasts are very sore"
+  • "I think I have mastitis"
+  • "How often should I feed?"
+
+
+Instead of "When should I call doctor?", try:
+  • "Is this an emergency?"
+  • "When do I call 911?"
+  • "What symptoms are serious?"
+
+
+════════════════════════════════════════════════════════════════════════════════
+MORE QUESTIONS TO TRY (20 Additional Questions)
+════════════════════════════════════════════════════════════════════════════════
+
+
+PREGNANCY & HEALTH
+─────────────────────────────────────────────────────────────────────────────
+1. "What is pregnancy?"
+2. "Tell me about the trimesters"
+3. "I'm so tired all the time"
+4. "What foods should I avoid?"
+5. "What is preeclampsia?"
+6. "I have high blood pressure"
+7. "What is anemia?"
+8. "I feel tired and short of breath"
+9. "What about iron supplements?"
+
+
+FETAL & BABY
+─────────────────────────────────────────────────────────────────────────────
+10. "How big is my baby at 20 weeks?"
+11. "When is my baby viable?"
+12. "What is jaundice?"
+13. "My baby looks yellow"
+14. "How often should baby eat?"
+15. "How much should baby eat?"
+
+
+POSTPARTUM & BABY CARE
+─────────────────────────────────────────────────────────────────────────────
+16. "What happens after delivery?"
+17. "How long is recovery?"
+18. "My breasts are very sore and engorged"
+19. "How do I prevent SIDS?"
+20. "What vaccines does my baby need?"
+
+
+MENTAL HEALTH & EMERGENCY
+─────────────────────────────────────────────────────────────────────────────
+21. "I feel sad after delivery"
+22. "I think I have postpartum depression"
+23. "I can't stop crying"
+24. "My baby has a fever"
+25. "Is this an emergency?"
+
+
+════════════════════════════════════════════════════════════════════════════════
+56-QUESTION COMPREHENSIVE TEST
+════════════════════════════════════════════════════════════════════════════════
+
+For the full test with all 56 questions, see:
+📄 CHATBOT_TESTING_QUESTIONS.md
+
+For comprehensive reference:
+📄 CHATBOT_QUESTIONS_QUICK_REFERENCE.md
+
+For keyword variations:
+📄 CHATBOT_SAMPLE_QUESTIONS.md
+
+
+════════════════════════════════════════════════════════════════════════════════
+HOW TO USE THIS FILE
+════════════════════════════════════════════════════════════════════════════════
+
+1. COPY: Select and copy each question (Ctrl+C)
+2. PASTE: Go to chatbot, paste question (Ctrl+V)
+3. WAIT: Response should appear in < 2 seconds
+4. CHECK: Verify response is detailed and relevant
+5. MARK: Put ✅ or ❌ in Status box
+6. REPEAT: Move to next question
+7. SCORE: Count total passed at end
+
+════════════════════════════════════════════════════════════════════════════════
+QUICK SCORING
+════════════════════════════════════════════════════════════════════════════════
+
+10/10 passed = ⭐⭐⭐⭐⭐ PERFECT! Ready for production
+8-9/10 passed = ⭐⭐⭐⭐ EXCELLENT! Minor tweaks needed
+6-7/10 passed = ⭐⭐⭐ GOOD! Needs refinement
+4-5/10 passed = ⭐⭐ FAIR! Significant work needed
+0-3/10 passed = ⭐ POOR! Debug implementation
+
+════════════════════════════════════════════════════════════════════════════════
+
+Good luck testing! 🚀
